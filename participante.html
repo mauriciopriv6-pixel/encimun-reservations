@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi cuenta | ENCIMUN</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root {
+  --navy:#14222F;
+  --surface:#1B2A38;
+  --surface2:#223442;
+  --gold:#B99A62;
+  --text:#F2F0EA;
+  --muted:#AAB4BE;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  background:var(--navy);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+header {
+  padding:22px 7%;
+  border-bottom:1px solid #344452;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+.brand {
+  display:flex;
+  align-items:center;
+  gap:14px;
+  font-size:14px;
+  letter-spacing:2px;
+}
+.brand img { width:48px; height:48px; object-fit:contain; }
+button {
+  background:var(--gold);
+  color:#14222F;
+  border:0;
+  padding:12px 20px;
+  cursor:pointer;
+  font-weight:bold;
+}
+main { max-width:1100px; margin:55px auto; padding:0 22px; }
+.kicker {
+  color:var(--gold);
+  letter-spacing:3px;
+  font-size:12px;
+}
+h1 { font-family:Georgia,serif; font-size:clamp(34px,5vw,55px); margin:12px 0; }
+.subtitle { color:var(--muted); }
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:18px;
+  margin-top:35px;
+}
+.card {
+  background:var(--surface);
+  border:1px solid #344452;
+  padding:25px;
+  min-height:145px;
+}
+.card h3 { color:var(--gold); font-size:13px; letter-spacing:1px; }
+.card p { font-size:17px; }
+footer {
+  border-top:1px solid #344452;
+  padding:25px 7%;
+  color:var(--muted);
+  font-size:12px;
+}
+#loading { color:var(--muted); }
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <img src="logo-encimun.png" alt="ENCIMUN">
+    <span>ENCIMUN · PORTAL DEL PARTICIPANTE</span>
+  </div>
+  <button id="logoutButton">CERRAR SESIÓN</button>
+</header>
+
+<main>
+  <p class="kicker">ÁREA PERSONAL</p>
+  <h1 id="welcome">Bienvenido a ENCIMUN.</h1>
+  <p class="subtitle">Este es tu espacio personal como participante.</p>
+
+  <p id="loading">Cargando tu información...</p>
+
+  <section class="grid" id="profileGrid" hidden>
+    <article class="card">
+      <h3>NOMBRE COMPLETO</h3>
+      <p id="name">—</p>
+    </article>
+
+    <article class="card">
+      <h3>INSTITUCIÓN EDUCATIVA</h3>
+      <p id="school">—</p>
+    </article>
+
+    <article class="card">
+      <h3>ESTADO DE INSCRIPCIÓN</h3>
+      <p id="accountStatus">—</p>
+    </article>
+
+    <article class="card">
+      <h3>ESTADO DE PAGO</h3>
+      <p id="paymentStatus">—</p>
+    </article>
+
+    <article class="card">
+      <h3>COMITÉ Y DELEGACIÓN</h3>
+      <p id="assignment">Se anunciará próximamente.</p>
+    </article>
+
+    <article class="card">
+      <h3>DOCUMENTOS IMPORTANTES</h3>
+      <p>Consulta los documentos oficiales de ENCIMUN en el portal principal.</p>
+      <a href="index.html#documentos" style="color:var(--gold)">Consultar documentos</a>
+    </article>
+  </section>
+
+  <p id="errorMessage"></p>
+</main>
+
+<footer>
+  ENCIMUN · Colegio Encino · El diálogo construye el futuro.
+</footer>
+
+<script>
+const SUPABASE_URL = "https://tglmetohfrhwvpbukeva.supabase.co";
+const SUPABASE_KEY = "sb_publishable_ihiKe3oqzQ8luiABYHV1GA_rudHPorT";
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const labels = {
+  pending: "Pendiente de autorización",
+  approved: "Inscripción aprobada",
+  rejected: "Inscripción no aprobada"
+};
+
+async function loadParticipant() {
+  const { data: sessionData, error: sessionError } =
+    await db.auth.getSession();
+
+  const user = sessionData?.session?.user;
+
+  if (sessionError || !user) {
+    window.location.replace("index.html#participante");
+    return;
+  }
+
+  const { data: profile, error } = await db
+    .from("participant_profiles")
+    .select("full_name, school, account_status, payment_status, proof_path")
+    .eq("id", user.id)
+    .single();
+
+  if (error || !profile) {
+    document.getElementById("loading").textContent =
+      "No pudimos cargar tu perfil. Contacta a Secretaría.";
+    return;
+  }
+
+  document.getElementById("welcome").textContent =
+    "Bienvenido a ENCIMUN, " + (profile.full_name || "participante") + ".";
+
+  document.getElementById("name").textContent =
+    profile.full_name || "No registrado";
+
+  document.getElementById("school").textContent =
+    profile.school || "No registrada";
+
+  document.getElementById("accountStatus").textContent =
+    labels[profile.account_status] || profile.account_status || "Sin información";
+
+  document.getElementById("paymentStatus").textContent =
+    profile.payment_status || "Pendiente";
+
+  document.getElementById("loading").hidden = true;
+  document.getElementById("profileGrid").hidden = false;
+}
+
+document.getElementById("logoutButton").addEventListener("click", async () => {
+  await db.auth.signOut();
+  sessionStorage.removeItem("encimun_participant");
+  window.location.replace("index.html#participante");
+});
+
+loadParticipant();
+</script>
+
+</body>
+</html>

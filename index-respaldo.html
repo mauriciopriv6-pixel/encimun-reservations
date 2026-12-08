@@ -1,134 +1,822 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ENCIMUN | Delegaciones</title>
+  <title>ENCIMUN | Portal oficial</title>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <style>
     * { box-sizing: border-box; }
+    :root {
+  --navy: #14222F;
+  --navy-2: #203344;
+  --gold: #B99A62;
 
+  --paper: #1B2A38;
+  --ink: #E3E8EC;
+  --muted: #AAB6C1;
+  --line: #344655;
+
+  --surface: #223442;
+  --surface-2: #293C4B;
+  --text-light: #DCE3E9;
+    }
+  html { scroll-behavior: smooth; }
     body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f4f5f7;
-      color: #172337;
+      margin: 0; font-family: Arial, sans-serif;
+      background: var(--paper); color: var(--ink);
     }
-
-    header {
-      background: #14243b;
-      color: white;
-      padding: 28px 7%;
+    .site-header {
+      background: var(--navy); color: white;
+      border-bottom: 3px solid var(--gold);
     }
-
-    header h1 { margin: 0; letter-spacing: 4px; }
-    header p { color: #c5cedb; }
-
-    main {
-      max-width: 1000px;
-      margin: 45px auto;
-      padding: 0 20px;
+    .brand-row {
+      max-width: 1180px; margin: auto; padding: 22px 24px 17px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
     }
+    .brand { display: flex; align-items: center; gap: 13px; }
+    .brand-mark {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  flex-shrink: 0;
+}
 
-    .panel {
-      background: white;
-      border-radius: 12px;
-      padding: 28px;
-      box-shadow: 0 4px 18px #0000000b;
-      margin-bottom: 22px;
+.brand-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+    .brand h1 { margin: 0; letter-spacing: 4px; font-size: 25px; }
+    .brand p { margin: 5px 0 0; color: #c5cedb; font-size: 10px; letter-spacing: 1.7px; }
+    .header-note { color: #d7c49f; font-size: 11px; letter-spacing: 1.3px; text-align: right; }
+    .main-nav { border-top: 1px solid #ffffff20; }
+    .nav-inner {
+      max-width: 1180px; margin: auto; padding: 0 18px;
+      display: flex; align-items: stretch; justify-content: space-between; gap: 2px;
     }
+    .main-nav a {
+      color: #eef2f6; text-decoration: none; font-size: 11px;
+      font-weight: 700; letter-spacing: .65px; padding: 17px 10px;
+      border-bottom: 3px solid transparent; white-space: nowrap;
+    }
+    .main-nav a:hover, .main-nav a:focus { color: #e2c994; border-bottom-color: var(--gold); }
+    main { max-width: 1180px; margin: 38px auto 60px; padding: 0 22px; min-height: 55vh; }
+    .hero {
+  background: #14222F;
+  padding: 66px 7%;
+  border-radius: 3px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 28px;
+  color: #E3E8EC;
+}
+    .hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 
+  background-image: url("logo-encimun.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 85% auto;
+
+  opacity: 0.045;
+  pointer-events: none;
+  z-index: 0;
+}
+    .eyebrow { color: #d7bd88; font-size: 11px; font-weight: bold; letter-spacing: 2px; }
+    .hero h2 {
+      position: relative; z-index: 1; max-width: 650px;
+      font: normal 42px/1.12 Georgia, serif; margin: 18px 0;
+    }
+    .hero p { position: relative; z-index: 1; max-width: 610px; color: #d6deea; line-height: 1.7; }
+    .hero .primary { position: relative; z-index: 1; margin-top: 18px; }
+    .section-heading {
+  font: normal 29px Georgia, serif;
+  color: #E3E8EC;
+  margin: 0 0 12px;
+}
+    .intro { color: var(--muted); line-height: 1.7; max-width: 760px; }
+    .quick-grid, .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;
+    }
+    .quick-card, .panel {
+  background: #14222F;
+  color: #E3E8EC;
+  border: 1px solid #344655;
+  border-radius: 4px;
+  padding: 24px;
+  box-shadow: 0 5px 18px #00000020;
+}
+
+.quick-card h3,
+.panel h2,
+.panel h3,
+.panel p,
+.panel label {
+  color: #E3E8EC;
+}
+    .quick-card { min-height: 155px; }
+    .quick-card .number { color: var(--gold); font: 26px Georgia, serif; }
+    .quick-card h3 { color: var(--navy); margin: 12px 0 7px; font-size: 16px; }
+    .quick-card p { color: var(--muted); font-size: 13px; line-height: 1.6; margin: 0; }
+    .panel { margin-bottom: 22px; }
     h2 { margin-top: 0; }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-    }
-
     button {
-      cursor: pointer;
-      border: 0;
-      border-radius: 8px;
-      padding: 14px 18px;
-      font-size: 15px;
-      background: #172d4b;
-      color: white;
+      cursor: pointer; border: 0; border-radius: 3px; padding: 13px 18px;
+      font-size: 14px; font-weight: 700; background: var(--navy);
+      color: white; transition: background .15s ease;
     }
-
-    button:hover { background: #294b75; }
+    button:hover { background: var(--navy-2); }
     button:disabled { cursor: not-allowed; opacity: .5; }
-
+    .primary { background: var(--gold); color: #172337; }
+    .primary:hover { background: #c8aa73; }
     .committee {
-      background: white;
-      color: #172337;
-      border: 1px solid #d9dee6;
-      text-align: left;
-      min-height: 110px;
+      background: white; color: var(--ink); border: 1px solid var(--line);
+      text-align: left; min-height: 110px;
     }
-
-    .committee strong {
-      display: block;
-      margin-bottom: 10px;
-      font-size: 17px;
-    }
-
+    .committee strong { display: block; margin-bottom: 10px; font-size: 17px; color: var(--navy); }
     .country {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      border: 1px solid #e1e5eb;
-      padding: 14px;
-      border-radius: 8px;
-      margin: 9px 0;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 12px; border: 1px solid var(--line); padding: 14px;
+      border-radius: 4px; margin: 9px 0; background: #fff;
     }
-
     .available { color: #24734c; font-size: 13px; }
     .reserved { color: #a33c3c; font-size: 13px; }
-
     input {
-      width: 100%;
-      padding: 13px;
-      margin: 8px 0 16px;
-      border: 1px solid #cbd2dc;
-      border-radius: 7px;
-      font-size: 15px;
+      width: 100%; padding: 13px; margin: 8px 0 16px;
+      border: 1px solid #cbd2dc; border-radius: 3px; font-size: 15px;
     }
-
     label { font-weight: bold; font-size: 14px; }
-    .hidden { display: none; }
-
+    .hidden { display: none !important; }
     .secondary {
-      background: #e8edf3;
-      color: #172337;
-      margin-bottom: 18px;
-    }
+  background: #e8edf3;
+  color: #14222F;
+  margin-bottom: 18px;
+  transition: background 0.25s ease, color 0.25s ease;
+}
 
+.secondary:hover {
+  background: #14222F;
+  color: #FFFFFF;
+}
     #message { margin-top: 16px; }
-
     footer {
-      text-align: center;
-      color: #687487;
-      padding: 30px;
-      font-size: 13px;
+      background: var(--navy); color: #c5cedb; text-align: center;
+      padding: 28px 20px; font-size: 12px; letter-spacing: .5px;
     }
-  </style>
+    @media (max-width: 850px) {
+      .nav-inner { justify-content: flex-start; overflow-x: auto; }
+      .main-nav a { padding: 15px 11px; }
+      .header-note { display: none; }
+    }
+    @media (max-width: 600px) {
+      .brand-row { padding: 17px 18px; }
+      .hero { padding: 43px 25px; }
+      .hero h2 { font-size: 34px; }
+      main { margin-top: 22px; padding: 0 14px; }
+      .country { flex-wrap: wrap; }
+    }
+
+body {
+  position: relative;
+  isolation: isolate;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("logo-encimun.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 380px;
+  opacity: 0.035;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* MENSAJE DE BIENVENIDA */
+.welcome-message {
+  max-width: 850px;
+  margin-top: 28px;
+  position: relative;
+  z-index: 1;
+}
+
+.welcome-message p {
+  font-size: 15px;
+  line-height: 1.9;
+  color: #e5e8ed;
+  margin-bottom: 17px;
+  max-width: 790px;
+}
+
+/* FIRMA INSTITUCIONAL */
+.signature {
+  position: relative;
+  z-index: 1;
+  margin-top: 35px;
+  padding-top: 18px;
+  max-width: 350px;
+}
+
+.signature-line {
+  width: 75px;
+  height: 2px;
+  background: #b99a62;
+  margin-bottom: 18px;
+}
+
+.signature-closing {
+  color: #d9dce2;
+  font-family: Georgia, serif;
+  font-size: 16px;
+  font-style: italic;
+  margin-bottom: 13px;
+}
+
+.signature h3 {
+  color: #d0b47c;
+  font-size: 15px;
+  letter-spacing: 3px;
+  margin: 0 0 8px;
+}
+
+.signature-footer {
+  color: #aeb8c6;
+  font-size: 11px;
+  letter-spacing: 2px;
+  margin: 0;
+}
+
+
+/* CONTADOR ENCIMUN */
+.countdown-block {
+  margin: 38px auto 48px;
+  padding: 30px 24px;
+  max-width: 850px;
+  text-align: center;
+  background: #1B2A38;
+  border: 1px solid rgba(178, 147, 91, 0.45);
+  border-radius: 5px;
+}
+
+.countdown-label {
+  color: #B2935B;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 28px;
+}
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 38px;
+  flex-wrap: wrap;
+}
+
+.countdown-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 90px;
+}
+
+.countdown-unit span {
+  color: #F3F0E8;
+  font-size: clamp(34px, 5vw, 54px);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.countdown-unit small {
+  color: #B2935B;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 10px;
+}
+
+.countdown-details {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px 30px;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(178, 147, 91, 0.3);
+  color: #D8D4CB;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+}
+
+/* MENSAJE DE SECRETARÍA GENERAL */
+.welcome-message {
+  margin-top: 35px;
+}
+
+.welcome-message h3 {
+  color: #B2935B;
+  font-size: 13px;
+  letter-spacing: 2px;
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+#homeSection > h2 {
+  text-align: center;
+}
+
+.countdown-label {
+  text-align: center;
+  width: 100%;
+}
+
+  .secretariat-block {
+  max-width: 850px;
+  margin: 25px auto 40px;
+  padding: 35px 40px;
+  background: #1B2A38;
+  border: 1px solid rgba(178, 147, 91, 0.35);
+  border-radius: 5px;
+  text-align: center;
+}
+
+.secretariat-block .welcome-message {
+  margin-top: 0;
+  text-align: center;
+}
+
+#homeSection .secretariat-block .welcome-message p {
+  text-align: center !important;
+  max-width: 790px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  line-height: 1.8;
+}
+
+.secretariat-block .welcome-message {
+  margin-top: 0;
+}
+  
+.countdown-block {
+  margin-bottom: 0;
+  border-bottom: none;
+  border-radius: 5px 5px 0 0;
+}
+
+.secretariat-block {
+  margin-top: 0;
+  border-top: 1px solid #B2935B;
+  border-radius: 0 0 5px 5px;
+}
+
+/* FORZAR CENTRADO DEL MENSAJE */
+.secretariat-block,
+.secretariat-block .welcome-message,
+.secretariat-block .welcome-message p,
+.secretariat-block .signature,
+.secretariat-block .signature-closing,
+.secretariat-block .signature h3,
+.secretariat-block .signature-footer {
+  text-align: center !important;
+}
+
+.secretariat-block .welcome-message p {
+  margin-left: auto !important;
+  margin-right: auto !important;
+  max-width: 700px;
+}
+
+.secretariat-block .signature-line {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* CENTRADO DE ENCABEZADOS */
+.hero h2 {
+  text-align: center;
+  max-width: none;
+}
+
+.hero .countdown-label {
+  text-align: center;
+  max-width: none;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* CENTRADO DEL MENSAJE */
+.secretariat-block {
+  text-align: center;
+}
+
+.secretariat-block .welcome-message {
+  max-width: none;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.secretariat-block .welcome-message p {
+  max-width: 790px;
+  margin: 0 auto 20px;
+  text-align: center;
+}
+
+.secretariat-block .signature {
+  margin: 35px auto 0;
+  text-align: center;
+}
+
+.secretariat-block .signature-line {
+  margin: 0 auto 18px;
+}
+
+ .election-test-block {
+  background: #1B2A38;
+  border: 1px solid rgba(178, 147, 91, 0.45);
+  border-radius: 5px;
+  padding: 30px;
+  margin: 30px 0;
+  text-align: center;
+}
+
+.election-test-block h3 {
+  color: #B2935B;
+  font-size: 14px;
+  letter-spacing: 2px;
+  margin-bottom: 12px;
+}
+
+.election-test-block p {
+  color: #D6DEEA;
+  margin-bottom: 22px;
+}
+ 
+ </style>
 </head>
 
-<body>
 
-<header>
-  <h1>ENCIMUN</h1>
-  <p>Sistema de selección de delegaciones</p>
+<body>
+<header class="site-header">
+  <div class="brand-row">
+    <div class="brand">
+      <div class="brand-mark">
+  <img src="logo-encimun.png" alt="Logotipo oficial de ENCIMUN">
+</div>
+      <div>
+        <h1>ENCIMUN</h1>
+        <p>MODELO DE NACIONES UNIDAS</p>
+      </div>
+    </div>
+    <div class="header-note">COLEGIO ENCINO<br>AGUASCALIENTES · MÉXICO</div>
+  </div>
+  <nav class="main-nav" aria-label="Navegación principal">
+    <div class="nav-inner">
+      <a href="#" onclick="showOnly('homeSection'); return false;">INICIO</a>
+      <a href="#" onclick="showOnly('posturesSection'); return false;">POSTURAS</a>
+      <a href="#" onclick="showOnly('accountSection'); return false;">CREAR CUENTA</a>
+      <a href="#" onclick="showOnly('documentsSection'); return false;">DOCUMENTOS IMPORTANTES</a>
+      <a href="#" onclick="showOnly('participantSection'); return false;">SOY PARTICIPANTE</a>
+      <a href="#" onclick="showOnly('staffSection'); return false;">SOY STAFF</a>
+      <a href="#" onclick="showOnly('committeesInfoSection'); return false;">COMITÉS</a>
+    </div>
+  </nav>
 </header>
 
 <main>
+<section id="homeSection">
+<div class="hero">
+<div class="eyebrow">COLEGIO ENCINO . MODELO DE NACIONES UNIDAS</div>
 
-  <section id="committeeSection" class="panel">
+  <h2>El diálogo construye el futuro.</h2>
+
+  
+<div class="countdown-block">
+  <p class="countdown-label">EL ENCUENTRO COMIENZA EN</p>
+
+  <div id="encimunCountdown" class="countdown">
+    <div class="countdown-unit">
+      <span id="days">000</span>
+      <small>DÍAS</small>
+    </div>
+    <div class="countdown-unit">
+      <span id="hours">00</span>
+      <small>HORAS</small>
+    </div>
+    <div class="countdown-unit">
+      <span id="minutes">00</span>
+      <small>MINUTOS</small>
+    </div>
+    <div class="countdown-unit">
+      <span id="seconds">00</span>
+      <small>SEGUNDOS</small>
+    </div>
+  </div>
+
+  <div class="countdown-details">
+    <span>27 DE MAYO DE 2027</span>
+    <span>COLEGIO ENCINO</span>
+    <span>5:00 P. M.</span>
+  </div>
+</div>
+
+<div class="secretariat-block">
+
+  <div class="welcome-message">
+    <h3>MENSAJE DE SECRETARÍA GENERAL</h3>
+
+    <p>
+      Es un honor darles la bienvenida a ENCIMUN. Este encuentro representa
+      una oportunidad para trascender el ámbito académico, conocer distintas
+      perspectivas y asumir el compromiso que implica formar parte de un
+      espacio de diálogo y representación internacional.
+    </p>
+
+    <p>
+      Ser delegado exige preparación, pensamiento crítico, capacidad de
+      negociación y, sobre todo, la disposición de escuchar y comprender
+      realidades distintas. Cada postura defendida, cada debate y cada
+      acuerdo representan una oportunidad para demostrar que las diferencias
+      no son un obstáculo, sino el punto de partida para construir soluciones.
+    </p>
+
+    <p>
+      Desde Secretaría General, los invitamos a asumir este desafío con
+      responsabilidad, determinación y respeto. Aprovechen cada momento,
+      cuestionen sus propias ideas y no pierdan de vista el propósito que
+      nos reúne: hacer del diálogo una herramienta para construir un mejor futuro.
+    </p>
+
+    <p>
+      Les deseamos una experiencia llena de aprendizaje, grandes debates
+      y logros que trasciendan estas jornadas.
+    </p>
+  </div>
+
+<div class="signature">
+  <div class="signature-line"></div>
+  <p class="signature-closing">Con nuestros mejores deseos,</p>
+  <h3>SECRETARÍA GENERAL</h3>
+  <p class="signature-footer">ENCIMUN · COLEGIO ENCINO</p>
+</div>
+
+</div>
+
+</div>
+</section>
+
+  
+
+  <section id="posturesSection" class="panel hidden">
+    <button class="secondary" onclick="showOnly('homeSection')">← Volver al inicio</button>
+    <h2 class="section-heading">Posturas</h2>
+    <p class="intro">En este apartado se publicarán las posturas oficiales y las orientaciones académicas de los comités.</p>
+    <p>Los documentos estarán disponibles cuando sean publicados por la organización.</p>
+  </section>
+
+  
+<section id="accountSection" class="panel hidden">
+  <button class="secondary" onclick="showOnly('homeSection')">← Volver al inicio</button>
+
+  <h2 class="section-heading">Crear cuenta</h2>
+  <p class="intro">Registra tus datos para participar en ENCIMUN.</p>
+
+  <div class="panel">
+    <form id="participantRegisterForm">
+      <label for="registerName">Nombre completo</label>
+      <input id="registerName" type="text" required placeholder="Nombre y apellidos">
+
+      <label for="registerSchool">Institución educativa</label>
+      <input id="registerSchool" type="text" required placeholder="Nombre de tu escuela">
+
+      <label for="registerEmail">Correo electrónico</label>
+      <input id="registerEmail" type="email" required placeholder="Tu correo electrónico">
+
+      <label for="registerPassword">Contraseña</label>
+      <input id="registerPassword" type="password" minlength="6" required placeholder="Mínimo 6 caracteres">
+
+      <label for="registerPasswordConfirm">Confirmar contraseña</label>
+      <input id="registerPasswordConfirm" type="password" minlength="6" required placeholder="Repite tu contraseña">
+
+      <label for="registerProof">Comprobante de pago</label>
+      <input id="registerProof" type="file" accept=".jpg,.jpeg,.png,.webp,.pdf" required>
+
+      <button type="submit">CREAR CUENTA</button>
+      <p id="participantRegisterMessage"></p>
+    </form>
+  </div>
+</section>
+
+<section id="documentsSection" class="panel hidden">
+
+  <button class="secondary" onclick="showOnly('homeSection')">
+    ← Volver al inicio
+  </button>
+
+  <h2 class="section-heading">Documentos importantes</h2>
+
+  <p class="intro">
+    En este apartado estarán disponibles los documentos oficiales de ENCIMUN.
+  </p>
+
+  <p>
+    Aún no se han subido documentos. Próximamente estarán disponibles para consulta y descarga.
+  </p>
+
+</section>
+
+  <section id="committeesInfoSection" class="panel hidden">
+  <button class="secondary" onclick="showOnly('homeSection')">
+    ← Volver al inicio
+  </button>
+
+  <h2 class="section-heading">Comités de ENCIMUN</h2>
+
+  <p class="intro">
+    Conoce los órganos de debate que integran nuestro modelo y consulta
+    la información y los documentos correspondientes a cada uno.
+  </p>
+
+  <div class="grid">
+
+    <article class="quick-card">
+      <div class="number">01</div>
+      <h3>Asamblea General</h3>
+      <p>AG · Asamblea General de las Naciones Unidas.</p>
+      <br>
+      <a href="comite-ag.html">CONSULTAR COMITÉ →</a>
+    </article>
+
+    <article class="quick-card">
+      <div class="number">02</div>
+      <h3>Consejo de Seguridad</h3>
+      <p>CS · Consejo de Seguridad de las Naciones Unidas.</p>
+      <br>
+      <a href="comite-cs.html">CONSULTAR COMITÉ →</a>
+    </article>
+
+    <article class="quick-card">
+      <div class="number">03</div>
+      <h3>Derechos Humanos</h3>
+      <p>DH · Comité de Derechos Humanos.</p>
+      <br>
+      <a href="comite-dh.html">CONSULTAR COMITÉ →</a>
+    </article>
+
+<article class="quick-card">
+  <div class="number">04</div>
+  <h3>UNESCO</h3>
+  <p>UNESCO · Organización de las Naciones Unidas para la Educación, la Ciencia y la Cultura.</p>
+  <br>
+  <a href="comite-unesco.html">CONSULTAR COMITÉ →</a>
+</article>
+
+  </div>
+</section>
+
+ <section id="participantSection"  class="panel hidden">
+  <button class="secondary" onclick="showOnly('homeSection')">← Volver al inicio</button>
+
+  <h2 class="section-heading">Acceso de participantes</h2>
+
+  <p class="intro">
+    Ingresa con tu cuenta individual de ENCIMUN para consultar tu información y acceder a tus funciones como participante.
+  </p>
+
+  <div class="panel">
+    <form id="participantLoginForm">
+      <label for="participantEmail">Correo electrónico</label>
+      <input
+        id="participantEmail"
+        type="email"
+        required
+        placeholder="Tu correo electrónico"
+      >
+
+      <label for="participantPassword">Contraseña</label>
+      <input
+        id="participantPassword"
+        type="password"
+        required
+        placeholder="Tu contraseña"
+      >
+
+      <button type="submit">INICIAR SESIÓN</button>
+
+      <p id="participantLoginMessage"></p>
+    </form>
+  </div>
+
+  <div id="participantDashboard" class="panel hidden">
+    <h2>Mi cuenta ENCIMUN</h2>
+    <p id="participantAccountMessage"></p>
+
+    <div id="participantProofSection">
+      <h3>Comprobante de pago</h3>
+      <p>Si todavía no has enviado tu comprobante, puedes subirlo aquí.</p>
+
+      <form id="participantProofForm">
+        <label for="participantProofFile">Seleccionar comprobante</label>
+        <input
+          id="participantProofFile"
+          type="file"
+          accept=".jpg,.jpeg,.png,.webp,.pdf"
+        >
+        <button type="submit">SUBIR COMPROBANTE</button>
+        <p id="participantProofMessage"></p>
+      </form>
+    </div>
+
+    <button class="secondary" onclick="participantLogout()">CERRAR SESIÓN</button>
+  </div>
+
+</section>
+
+  
+<section id="staffSection" class="panel hidden">
+
+  <button class="secondary" onclick="showOnly('homeSection')">
+    Volver al inicio
+  </button>
+
+  <h2 class="section-heading">Acceso de STAFF</h2>
+
+  <p class="intro">
+    Área exclusiva para integrantes autorizados del equipo organizador de ENCIMUN.
+  </p>
+
+  <div class="panel">
+
+    <form id="staffLoginForm">
+      <label for="staffEmail">Correo electrónico</label>
+      <input
+        id="staffEmail"
+        type="email"
+        required
+        placeholder="Correo institucional"
+      >
+
+      <label for="staffPassword">Contraseña</label>
+      <input
+        id="staffPassword"
+        type="password"
+        required
+        placeholder="Tu contraseña"
+      >
+
+      <button type="submit">INICIAR SESIÓN</button>
+      <p id="staffLoginMessage"></p>
+    </form>
+
+  </div>
+
+  <!-- PANEL PRIVADO -->
+  <div id="staffDashboardSection" class="hidden">
+
+    <h2>Bienvenido, Secretario.</h2>
+    <p>Panel de administración ENCIMUN</p>
+
+    <button class="secondary" onclick="staffLogout()">
+      CERRAR SESIÓN
+    </button>
+
+    <div class="election-test-block">
+      <h3>PRUEBA DE ELECCIÓN</h3>
+      <p>
+        Acceso al sistema de selección de comités y delegaciones.
+      </p>
+
+      <button class="primary" onclick="window.location.href='seleccion.html'">
+        EXPLORAR COMITÉS
+      </button>
+    </div>
+
+<h3>Registros de participantes</h3>
+<p>Revisa los datos y comprobantes de quienes solicitaron una cuenta.</p>
+<div id="staffParticipants">
+  Cargando participantes...
+</div>
+
+  </div>
+
+</section>
+
+
+  <section id="committeeSection" class="panel hidden">
+    <button class="secondary" onclick="showOnly('homeSection')">← Volver al inicio</button>
     <h2>Selecciona tu comité</h2>
     <p>Elige el comité en el que deseas participar.</p>
     <div id="committees" class="grid">Cargando comités...</div>
@@ -145,33 +833,26 @@
     <button class="secondary" onclick="showCountries()">← Volver a países</button>
     <h2>Datos del delegado</h2>
     <p id="selection"></p>
-
     <form id="reservationForm">
       <label for="fullName">Nombre completo</label>
       <input id="fullName" required maxlength="120">
-
       <label for="school">Colegio</label>
       <input id="school" required maxlength="150">
-
       <label for="email">Correo electrónico</label>
       <input id="email" type="email" required maxlength="254">
-
-      <button type="submit" id="submitButton">
-        Confirmar reservación
-      </button>
+      <button type="submit" id="submitButton">Confirmar reservación</button>
     </form>
-
     <p id="message"></p>
   </section>
 
   <section id="successSection" class="panel hidden">
     <h2>Reservación confirmada</h2>
     <p id="confirmation"></p>
+    <button onclick="showOnly('homeSection')">Volver al inicio</button>
   </section>
-
 </main>
 
-<footer>ENCIMUN · Sistema de delegaciones</footer>
+<footer>ENCIMUN · COLEGIO ENCINO · MODELO DE NACIONES UNIDAS</footer>
 
 <script>
   // CONFIGURACIÓN DE SUPABASE
@@ -185,31 +866,539 @@
     SUPABASE_KEY
   );
 
+
+document.getElementById("participantRegisterForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const message = document.getElementById("participantRegisterMessage");
+  const fullName = document.getElementById("registerName").value.trim();
+  const school = document.getElementById("registerSchool").value.trim();
+  const email = document.getElementById("registerEmail").value.trim();
+  const password = document.getElementById("registerPassword").value;
+  const confirmPassword = document.getElementById("registerPasswordConfirm").value;
+  const file = document.getElementById("registerProof").files[0];
+
+  if (password !== confirmPassword) {
+    message.textContent = "Las contraseñas no coinciden.";
+    return;
+  }
+
+  if (!file) {
+    message.textContent = "Selecciona tu comprobante de pago.";
+    return;
+  }
+
+  const allowedTypes = ["image/jpeg", "image/png", "image/webp", "application/pdf"];
+
+  if (!allowedTypes.includes(file.type)) {
+    message.textContent = "El comprobante debe ser JPG, PNG, WEBP o PDF.";
+    return;
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    message.textContent = "El archivo no puede superar los 5 MB.";
+    return;
+  }
+
+  message.textContent = "Creando cuenta...";
+
+  const { data, error } = await db.auth.signUp({
+    email,
+    password,
+    options: {
+      data: {
+        full_name: fullName,
+        school: school
+      }
+    }
+  });
+
+  if (error) {
+    message.textContent = "No se pudo crear la cuenta: " + error.message;
+    return;
+  }
+
+  if (!data.user) {
+    message.textContent = "No se pudo crear la cuenta. Inténtalo nuevamente.";
+    return;
+  }
+
+  if (!data.session) {
+    message.textContent =
+      "Cuenta creada. Revisa tu correo para confirmar tu dirección. Después podrás iniciar sesión y subir tu comprobante.";
+    return;
+  }
+
+  message.textContent = "Cuenta creada. Subiendo comprobante...";
+
+  const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+  const proofPath = `${data.user.id}/${Date.now()}_${safeName}`;
+
+  const { error: uploadError } = await db.storage
+    .from("participant-proofs")
+    .upload(proofPath, file, { upsert: false });
+
+  if (uploadError) {
+    message.textContent =
+      "Tu cuenta se creó, pero no se pudo subir el comprobante: " + uploadError.message;
+    return;
+  }
+
+  const { error: pathError } = await db.rpc("set_own_proof_path", {
+    p_path: proofPath
+  });
+
+  if (pathError) {
+    message.textContent =
+      "El comprobante se subió, pero no se pudo registrar: " + pathError.message;
+    return;
+  }
+
+  message.textContent =
+    "¡Registro completado! Tu cuenta está pendiente de revisión por STAFF.";
+  document.getElementById("participantRegisterForm").reset();
+});
+
+
+// INICIO DE SESIÓN DE PARTICIPANTES
+document.getElementById("participantLoginForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const message = document.getElementById("participantLoginMessage");
+  const email = document.getElementById("participantEmail").value.trim();
+  const password = document.getElementById("participantPassword").value;
+
+  message.textContent = "Verificando acceso...";
+
+  const { data, error } = await db.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error) {
+    message.textContent = "Correo o contraseña incorrectos, o correo pendiente de confirmación.";
+    return;
+  }
+
+  const { data: profile, error: profileError } = await db
+    .from("participant_profiles")
+    .select("full_name, school, account_status, payment_status, proof_path")
+    .eq("id", data.user.id)
+    .single();
+
+  if (profileError || !profile) {
+    message.textContent = "No se encontró tu perfil. Contacta a Secretaría.";
+    await db.auth.signOut();
+    return;
+  }
+
+  document.getElementById("participantLoginForm").classList.add("hidden");
+  document.getElementById("participantDashboard").classList.remove("hidden");
+
+  const accountMessage = document.getElementById("participantAccountMessage");
+  const proofSection = document.getElementById("participantProofSection");
+
+  if (profile.account_status === "pending") {
+    accountMessage.textContent =
+      "Tu registro está pendiente de autorización por parte de STAFF. Por favor, espera la revisión de Secretaría.";
+  } else if (profile.account_status === "rejected") {
+    accountMessage.textContent =
+      "Tu registro no fue aprobado. Contacta a Secretaría para recibir información.";
+ } else if (profile.account_status === "approved") {
+  accountMessage.textContent =
+    "Tu cuenta está aprobada. ¡Bienvenido a ENCIMUN! Aún no es momento de escoger tu comité y delegación. La fecha de apertura de selección será anunciada próximamente por Secretaría General.";
+}
+
+  if (profile.proof_path) {
+    proofSection.classList.add("hidden");
+  } else {
+    proofSection.classList.remove("hidden");
+  }
+
+  message.textContent = "";
+});
+
+// SUBIR COMPROBANTE DESPUÉS DE INICIAR SESIÓN
+document.getElementById("participantProofForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  const message = document.getElementById("participantProofMessage");
+  const file = document.getElementById("participantProofFile").files[0];
+
+  if (!file) {
+    message.textContent = "Selecciona un comprobante.";
+    return;
+  }
+
+  const allowedTypes = ["image/jpeg", "image/png", "image/webp", "application/pdf"];
+
+  if (!allowedTypes.includes(file.type) || file.size > 5 * 1024 * 1024) {
+    message.textContent = "Archivo no válido. Usa JPG, PNG, WEBP o PDF de máximo 5 MB.";
+    return;
+  }
+
+  const { data: userData, error: userError } = await db.auth.getUser();
+
+  if (userError || !userData.user) {
+    message.textContent = "Tu sesión expiró. Inicia sesión nuevamente.";
+    return;
+  }
+
+  message.textContent = "Subiendo comprobante...";
+
+  const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+  const proofPath = `${userData.user.id}/${Date.now()}_${safeName}`;
+
+  const { error: uploadError } = await db.storage
+    .from("participant-proofs")
+    .upload(proofPath, file);
+
+  if (uploadError) {
+    message.textContent = "No se pudo subir el archivo: " + uploadError.message;
+    return;
+  }
+
+  const { error: pathError } = await db.rpc("set_own_proof_path", {
+    p_path: proofPath
+  });
+
+  if (pathError) {
+    message.textContent = "No se pudo registrar el comprobante: " + pathError.message;
+    return;
+  }
+
+  message.textContent = "Comprobante enviado correctamente. Está pendiente de revisión.";
+  document.getElementById("participantProofSection").classList.add("hidden");
+});
+
+// CERRAR SESIÓN DE PARTICIPANTES
+async function participantLogout() {
+  const { error } = await db.auth.signOut();
+
+  if (error) {
+    alert("No se pudo cerrar la sesión.");
+    return;
+  }
+
+  document.getElementById("participantDashboard").classList.add("hidden");
+  document.getElementById("participantLoginForm").classList.remove("hidden");
+  document.getElementById("participantLoginForm").reset();
+  document.getElementById("participantProofForm").reset();
+
+  showOnly("participantSection");
+}
+
+async function staffLogin(event) {
+  event.preventDefault();
+
+  const email = document.getElementById("staffEmail").value.trim();
+  const password = document.getElementById("staffPassword").value;
+  const message = document.getElementById("staffLoginMessage");
+
+  message.textContent = "Verificando acceso...";
+
+  const { data, error } = await db.auth.signInWithPassword({
+    email: email,
+    password: password
+  });
+
+  if (error) {
+    message.textContent = "Correo o contraseña incorrectos.";
+    return;
+  }
+
+  const { data: isAdmin, error: adminError } =
+    await db.rpc("is_staff_admin");
+
+  if (adminError || !isAdmin) {
+    await db.auth.signOut();
+    message.textContent = "No tienes autorización de STAFF.";
+    return;
+  }
+
+  document.getElementById("staffLoginForm").classList.add("hidden");
+  document.getElementById("staffDashboardSection").classList.remove("hidden");
+
+  message.textContent = "";
+
+  await loadStaffParticipants();
+}
+
+
+document.getElementById("staffLoginForm").addEventListener("submit", staffLogin);
+
+async function loadStaffReservations() {
+  const container = document.getElementById("staffReservations");
+
+  container.textContent = "Cargando reservaciones...";
+
+  const { data, error } = await db
+    .from("reservations")
+    .select("id, full_name, school, email, payment_status, reserved_at")
+    .order("reserved_at", { ascending: false });
+
+  if (error) {
+    container.textContent = "Error al cargar las reservaciones: " + error.message;
+    return;
+  }
+
+  container.innerHTML = "";
+
+  if (!data || data.length === 0) {
+    container.textContent = "Todavía no hay reservaciones registradas.";
+    return;
+  }
+
+  data.forEach(reservation => {
+    const card = document.createElement("div");
+    card.className = "panel";
+
+    const name = document.createElement("h3");
+    name.textContent = reservation.full_name;
+
+    const school = document.createElement("p");
+    school.textContent = "Institución: " + reservation.school;
+
+    const email = document.createElement("p");
+    email.textContent = "Correo: " + reservation.email;
+
+    const payment = document.createElement("p");
+    payment.textContent = "Estado de pago: " + reservation.payment_status;
+
+    const select = document.createElement("select");
+
+select.innerHTML = `
+  <option value="pending">Pendiente</option>
+  <option value="approved">Aprobado</option>
+  <option value="denied">Rechazado</option>
+`;
+
+select.value = reservation.payment_status || "pending";
+
+const saveButton = document.createElement("button");
+saveButton.textContent = "GUARDAR ESTADO";
+
+saveButton.addEventListener("click", async () => {
+  await updatePaymentStatus(reservation.id, select.value);
+});
+
+card.append(name, school, email, payment, select, saveButton);
+container.appendChild(card);
+  });
+}
+
+
+// CARGAR REGISTROS DE PARTICIPANTES
+async function loadStaffParticipants() {
+  const container = document.getElementById("staffParticipants");
+  container.textContent = "Cargando participantes...";
+
+  const { data, error } = await db
+    .from("participant_profiles")
+    .select("id, full_name, school, email, proof_path, account_status, payment_status, created_at")
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    container.textContent = "Error al cargar participantes: " + error.message;
+    return;
+  }
+
+  container.innerHTML = "";
+
+  if (!data || data.length === 0) {
+    container.textContent = "Todavía no hay participantes registrados.";
+    return;
+  }
+
+  for (const participant of data) {
+    const card = document.createElement("div");
+    card.className = "panel";
+
+    const name = document.createElement("h3");
+    name.textContent = participant.full_name;
+
+    const school = document.createElement("p");
+    school.textContent = "Institución: " + participant.school;
+
+    const email = document.createElement("p");
+    email.textContent = "Correo: " + participant.email;
+
+    const account = document.createElement("p");
+    account.textContent = "Estado de cuenta: " + participant.account_status;
+
+    const payment = document.createElement("p");
+    payment.textContent = "Estado de pago: " + participant.payment_status;
+
+    card.append(name, school, email, account, payment);
+
+    if (participant.proof_path) {
+      const proofButton = document.createElement("button");
+      proofButton.textContent = "VER COMPROBANTE";
+
+      proofButton.addEventListener("click", async () => {
+        const { data: fileData, error: fileError } = await db.storage
+          .from("participant-proofs")
+          .createSignedUrl(participant.proof_path, 300);
+
+        if (fileError) {
+          alert("No se pudo abrir el comprobante: " + fileError.message);
+          return;
+        }
+
+        window.open(fileData.signedUrl, "_blank", "noopener");
+      });
+
+      card.appendChild(proofButton);
+    } else {
+      const missing = document.createElement("p");
+      missing.textContent = "Todavía no ha enviado comprobante.";
+      card.appendChild(missing);
+    }
+
+    const accountSelect = document.createElement("select");
+    accountSelect.innerHTML = `
+      <option value="pending">Cuenta pendiente</option>
+      <option value="approved">Aprobar cuenta</option>
+      <option value="rejected">Rechazar cuenta</option>
+    `;
+    accountSelect.value = participant.account_status;
+
+    const paymentSelect = document.createElement("select");
+    paymentSelect.innerHTML = `
+      <option value="pending">Pago pendiente</option>
+      <option value="approved">Pago aprobado</option>
+      <option value="rejected">Pago rechazado</option>
+    `;
+    paymentSelect.value = participant.payment_status;
+
+    const saveButton = document.createElement("button");
+    saveButton.textContent = "GUARDAR CAMBIOS";
+
+    saveButton.addEventListener("click", async () => {
+      const { error: updateError } = await db
+        .from("participant_profiles")
+        .update({
+          account_status: accountSelect.value,
+          payment_status: paymentSelect.value
+        })
+        .eq("id", participant.id);
+
+      if (updateError) {
+        alert("No se pudieron guardar los cambios: " + updateError.message);
+        return;
+      }
+
+      alert("Registro actualizado correctamente.");
+      await loadStaffParticipants();
+    });
+
+    card.append(
+      document.createElement("hr"),
+      accountSelect,
+      paymentSelect,
+      saveButton
+    );
+
+    container.appendChild(card);
+  }
+}
+
+
+// AQUÍ COMIENZA LA NUEVA FUNCIÓN
+
+async function updatePaymentStatus(reservationId, newStatus) {
+  const allowedStatuses = ["approved", "pending", "denied"];
+
+  if (!allowedStatuses.includes(newStatus)) {
+    alert("Estado de pago no válido.");
+    return;
+  }
+
+  const { error } = await db
+    .from("reservations")
+    .update({ payment_status: newStatus })
+    .eq("id", reservationId);
+
+  if (error) {
+    console.error("Error al actualizar:", error);
+    alert("No se pudo actualizar: " + error.message);
+    return;
+  }
+
+  alert("Estado de pago actualizado correctamente.");
+  await loadStaffReservations();
+}
+
+
+async function staffLogout() {
+  const { error } = await db.auth.signOut();
+
+  if (error) {
+    alert("No se pudo cerrar la sesión.");
+    return;
+  }
+
+  document.getElementById("staffDashboardSection").classList.add("hidden");
+  document.getElementById("staffLoginForm").classList.remove("hidden");
+
+  document.getElementById("staffLoginForm").reset();
+
+  showOnly("staffSection");
+}
+
   let selectedCommittee = null;
   let selectedCountry = null;
 
-  function showOnly(sectionId) {
-    [
-      "committeeSection",
-      "countrySection",
-      "formSection",
-      "successSection"
-    ].forEach(id => {
-      document.getElementById(id).classList.add("hidden");
-    });
+  
+function showOnly(sectionId) {
+  const sectionIds = [
+    "homeSection",
+    "posturesSection",
+    "accountSection",
+    "documentsSection",
+    "committeesInfoSection",
+    "participantSection",
+    "staffSection",
+    "staffDashboardSection",
+    "committeeSection",
+    "countrySection",
+    "formSection",
+    "successSection"
+  ];
 
-    document.getElementById(sectionId).classList.remove("hidden");
+  sectionIds.forEach(id => {
+    const section = document.getElementById(id);
+
+    if (section) {
+      section.classList.add("hidden");
+    }
+  });
+
+  const targetSection = document.getElementById(sectionId);
+
+  if (!targetSection) {
+    console.error("No existe esta sección:", sectionId);
+    return;
   }
 
-  async function loadCommittees() {
-    const container = document.getElementById("committees");
-    container.textContent = "Cargando comités...";
+  targetSection.classList.remove("hidden");
 
-    try {
-      const { data, error } = await db
-        .from("committees")
-        .select("id, name, expected_delegates")
-        .order("id");
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+}
+
+
+async function loadCommittees() {
+  const container = document.getElementById("committees");
+  container.textContent = "Cargando comités...";
+
+  try {
+    const { data, error } = await db
+      .from("committees")
+      .select("id, name, expected_delegates")
+      .order("id");
 
       if (error) throw error;
 
@@ -301,6 +1490,36 @@
         "Error al cargar países: " + error.message;
     }
   }
+
+
+// ACTUALIZACIÓN AUTOMÁTICA DE PAÍSES
+let countryRealtimeChannel = null;
+
+function startCountryRealtime() {
+  if (countryRealtimeChannel) return;
+
+  countryRealtimeChannel = db
+    .channel("encimun-country-updates")
+    .on(
+      "postgres_changes",
+      {
+        event: "INSERT",
+        schema: "public",
+        table: "country_reservation_events"
+      },
+      async (payload) => {
+        if (selectedCommittee) {
+          console.log("Nueva reservación detectada:", payload.new.country_id);
+          await loadCountries();
+        }
+      }
+    )
+    .subscribe((status) => {
+      console.log("Estado de actualización en vivo:", status);
+    });
+}
+
+window.startCountryRealtime = startCountryRealtime;
 
   function selectCountry(country) {
     selectedCountry = country;
@@ -420,9 +1639,33 @@ if (savedConfirmation) {
 
   showOnly("successSection");
 } else {
+  startCountryRealtime();
   loadCommittees();
 }
 </script>
+
+<script>
+  function updateEncimunCountdown() {
+    const eventDate = new Date("2027-05-27T17:00:00-06:00");
+    const now = new Date();
+    const difference = eventDate - now;
+
+    const days = Math.max(0, Math.floor(difference / 86400000));
+    const hours = Math.max(0, Math.floor((difference % 86400000) / 3600000));
+    const minutes = Math.max(0, Math.floor((difference % 3600000) / 60000));
+    const seconds = Math.max(0, Math.floor((difference % 60000) / 1000));
+
+    document.getElementById("days").textContent = String(days).padStart(3, "0");
+    document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+    document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+    document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+  }
+
+  updateEncimunCountdown();
+  setInterval(updateEncimunCountdown, 1000);
+</script>
+</body>
+
 
 </body>
 </html>
