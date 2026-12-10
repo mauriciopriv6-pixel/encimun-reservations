@@ -3,236 +3,234 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Panel de STAFF | ENCIMUN</title>
+<meta name="theme-color" content="#101c28">
+<title>Secretaría | ENCIMUN</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
-:root {
-  --navy:#14222F;
-  --surface:#1B2A38;
-  --surface2:#223442;
-  --gold:#B99A62;
-  --text:#F2F0EA;
-  --muted:#AAB4BE;
+:root{
+  --bg:#101c28;--panel:#172635;--panel2:#1d3040;--panel3:#24394a;
+  --gold:#b99a62;--gold2:#d5bd8e;--text:#f3f0e8;--muted:#9eacb8;
+  --line:rgba(205,218,226,.12);--green:#8dbda2;--red:#d58e8e;--blue:#91b7d5;
+  --shadow:0 18px 55px rgba(0,0,0,.22)
 }
-* { box-sizing:border-box; }
-body {
-  margin:0;
-  background:var(--navy);
-  color:var(--text);
-  font-family:Arial,sans-serif;
-}
-header {
-  padding:22px 7%;
-  border-bottom:1px solid #344452;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
-}
-.brand {
-  display:flex;
-  align-items:center;
-  gap:14px;
-  font-size:14px;
-  letter-spacing:2px;
-}
-.brand img { width:48px; height:48px; object-fit:contain; }
-button {
-  background:var(--gold);
-  color:#14222F;
-  border:0;
-  padding:12px 20px;
-  cursor:pointer;
-  font-weight:bold;
-}
-main { max-width:1200px; margin:55px auto; padding:0 22px; }
-.kicker { color:var(--gold); letter-spacing:3px; font-size:12px; }
-h1 { font-family:Georgia,serif; font-size:clamp(34px,5vw,55px); margin:12px 0; }
-.subtitle { color:var(--muted); }
-.toolbar {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:15px;
-  margin:35px 0 18px;
-  flex-wrap:wrap;
-}
-#participants {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-  gap:16px;
-}
-.person {
-  background:var(--surface);
-  border:1px solid #344452;
-  padding:22px;
-}
-.person h3 { margin-top:0; color:var(--gold); }
-.person p { color:var(--muted); font-size:14px; }
-.status { color:var(--text) !important; }
-#errorMessage { color:#E6A4A4; }
-footer {
-  border-top:1px solid #344452;
-  padding:25px 7%;
-  color:var(--muted);
-  font-size:12px;
-
-
-/* PANEL ADMINISTRATIVO */
-.toolbar {
-  padding:22px 25px;
-  background:var(--surface);
-  border:1px solid #344452;
-  border-left:3px solid var(--gold);
-  border-radius:4px;
-}
-
-.toolbar h2 {
-  font-family:Georgia,serif;
-  font-weight:normal;
-  margin:0;
-}
-
-#participants {
-  display:flex;
-  flex-direction:column;
-  gap:18px;
-}
-
-.person {
-  background:var(--surface);
-  border:1px solid #344452;
-  border-radius:5px;
-  padding:26px;
-  display:grid;
-  grid-template-columns:minmax(200px,1fr) minmax(220px,1fr) minmax(220px,1fr);
-  gap:22px;
-  align-items:start;
-}
-
-.person h3 {
-  font-family:Georgia,serif;
-  font-size:21px;
-  font-weight:normal;
-  margin:0 0 10px;
-}
-
-.person p {
-  color:var(--muted);
-  font-size:13px;
-  line-height:1.6;
-}
-
-.person select {
-  width:100%;
-  background:var(--surface2);
-  color:var(--text);
-  border:1px solid #526170;
-  padding:12px;
-  margin-top:7px;
-  border-radius:3px;
-}
-
-.admin-field {
-  display:flex;
-  flex-direction:column;
-  gap:5px;
-}
-
-.admin-field label {
-  color:var(--gold);
-  font-size:11px;
-  letter-spacing:1.5px;
-  font-weight:bold;
-}
-
-.person-actions {
-  grid-column:1/-1;
-  border-top:1px solid #344452;
-  padding-top:17px;
-  display:flex;
-  justify-content:flex-end;
-  align-items:center;
-  gap:15px;
-}
-
-.person-actions button {
-  min-width:175px;
-}
-
-.proof-area {
-  grid-column:1/-1;
-  background:#14222F;
-  border:1px solid #344452;
-  padding:18px;
-}
-
-.proof-area h4 {
-  color:var(--gold);
-  font-size:11px;
-  letter-spacing:1.5px;
-  margin:0 0 14px;
-}
-
-.proof-image {
-  display:block;
-  max-width:100%;
-  max-height:340px;
-  object-fit:contain;
-  object-position:left;
-  border:1px solid #526170;
-}
-
-.proof-link {
-  color:var(--gold);
-  text-decoration:none;
-}
-
-@media(max-width:800px) {
-  .person {
-    grid-template-columns:1fr;
-  }
-  .person-actions {
-    grid-column:1;
-    flex-wrap:wrap;
-  }
-  .proof-area {
-    grid-column:1;
-  }
-}
-
-}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 78% 0%,rgba(185,154,98,.10),transparent 34%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.shell{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}
+.sidebar{background:rgba(13,25,36,.94);border-right:1px solid var(--line);padding:28px 18px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:13px;padding:0 10px 28px;border-bottom:1px solid var(--line)}
+.brand img{width:48px;height:48px;object-fit:contain}
+.brand strong{display:block;font-family:Georgia,serif;font-size:15px;letter-spacing:2px;font-weight:normal}
+.brand small{display:block;color:var(--gold);font-size:9px;letter-spacing:2.5px;margin-top:5px}
+.nav-label{font-size:9px;letter-spacing:2.2px;color:#71818e;margin:27px 12px 10px}
+.nav a{display:flex;align-items:center;gap:12px;padding:13px 14px;margin:4px 0;border-radius:7px;text-decoration:none;color:#aeb9c2;font-size:13px;transition:.22s}
+.nav a:hover,.nav a.active{background:linear-gradient(90deg,rgba(185,154,98,.17),rgba(185,154,98,.04));color:var(--gold2)}
+.nav-icon{width:19px;text-align:center;color:var(--gold);font-size:15px}
+.sidebar-bottom{margin-top:auto;padding:18px 10px 0;border-top:1px solid var(--line)}
+.sidebar-bottom p{font-family:Georgia,serif;font-style:italic;color:#83919c;font-size:13px;line-height:1.6;margin:0}
+.main{min-width:0;padding:30px clamp(20px,4vw,58px) 50px;max-width:1700px;width:100%;margin:0 auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:36px}
+.eyebrow{color:var(--gold);font-size:10px;letter-spacing:3px;text-transform:uppercase}
+.top-right{display:flex;align-items:center;gap:12px}
+.live{display:flex;align-items:center;gap:8px;color:#9eacb8;font-size:11px;letter-spacing:1px}
+.live-dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 12px rgba(141,189,162,.7)}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:11px 15px;border-radius:5px;font-size:10px;font-weight:700;letter-spacing:1.2px;transition:.2s}
+.btn:hover{border-color:var(--gold);transform:translateY(-1px)}
+.btn.gold{background:var(--gold);color:#14222f;border-color:var(--gold)}
+.btn:disabled{opacity:.55;cursor:wait;transform:none}
+.hero{position:relative;overflow:hidden;padding:36px clamp(22px,4vw,48px);border:1px solid rgba(185,154,98,.27);border-radius:10px;background:linear-gradient(115deg,rgba(29,48,64,.98),rgba(19,34,47,.96));box-shadow:var(--shadow);margin-bottom:25px}
+.hero:after{content:"ENCIMUN";position:absolute;right:-8px;bottom:-40px;font-family:Georgia,serif;font-size:clamp(70px,13vw,180px);letter-spacing:8px;color:rgba(255,255,255,.025);pointer-events:none}
+.hero-inner{position:relative;z-index:1;max-width:780px}
+.hero-kicker{font-size:10px;letter-spacing:3px;color:var(--gold2);text-transform:uppercase}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(36px,5vw,62px);font-weight:normal;line-height:1.04;margin:17px 0 12px}
+.hero p{color:#b3bec7;font-size:14px;line-height:1.8;max-width:650px;margin:0}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:25px}
+.meta-chip{border:1px solid rgba(213,189,142,.25);padding:8px 11px;border-radius:3px;color:#d7d0c1;font-size:9px;letter-spacing:1.3px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:36px 0 17px}
+.section-head h2{font-family:Georgia,serif;font-size:25px;font-weight:normal;margin:7px 0 0}
+.section-head p{color:var(--muted);font-size:12px;margin:0}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.stat{padding:21px 20px;background:linear-gradient(145deg,var(--panel),#142331);border:1px solid var(--line);border-radius:7px;position:relative;overflow:hidden;transition:.25s}
+.stat:hover{transform:translateY(-3px);border-color:rgba(185,154,98,.4)}
+.stat:after{content:"";position:absolute;width:75px;height:75px;border:1px solid rgba(185,154,98,.13);border-radius:50%;right:-26px;top:-28px}
+.stat-label{font-size:9px;letter-spacing:1.6px;color:var(--muted);text-transform:uppercase}
+.stat-value{font-family:Georgia,serif;font-size:38px;margin-top:13px;line-height:1}
+.stat-note{font-size:10px;color:#81909c;margin-top:9px}
+.stat-value.gold{color:var(--gold2)}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:17px;background:var(--panel);border:1px solid var(--line);border-radius:7px;margin-bottom:14px}
+.toolbar-left{display:flex;align-items:center;gap:12px;flex:1;min-width:220px}
+.search{width:min(340px,100%);background:#10202d;border:1px solid #344756;color:var(--text);padding:12px 14px;border-radius:4px;outline:none;font-size:12px}
+.search:focus{border-color:var(--gold)}
+.filter{background:#10202d;border:1px solid #344756;color:var(--text);padding:11px 12px;border-radius:4px;font-size:11px}
+#participants{display:flex;flex-direction:column;gap:13px}
+.person{display:grid;grid-template-columns:minmax(180px,1.1fr) minmax(160px,.8fr) minmax(160px,.8fr);gap:18px;align-items:start;background:linear-gradient(120deg,rgba(27,42,56,.98),rgba(22,37,51,.98));border:1px solid var(--line);padding:22px;border-radius:7px;transition:border-color .2s}
+.person:hover{border-color:rgba(185,154,98,.35)}
+.person h3{font-family:Georgia,serif;font-size:20px;font-weight:normal;margin:0 0 8px}
+.person p{color:var(--muted);font-size:12px;line-height:1.6;margin:5px 0}
+.person .person-id{font-size:9px;color:#738391;letter-spacing:1px;overflow-wrap:anywhere}
+.admin-field{display:flex;flex-direction:column;gap:7px}
+.admin-field label,.proof-area h4{color:var(--gold2);font-size:9px;letter-spacing:1.5px;font-weight:700}
+.person select{width:100%;background:#10202d;color:var(--text);border:1px solid #405363;padding:11px;border-radius:4px;font-size:11px}
+.proof-area{grid-column:1/-1;background:#101e2a;border:1px solid var(--line);padding:16px;border-radius:5px}
+.proof-area h4{margin:0 0 12px}
+.proof-image{display:block;max-width:100%;max-height:300px;object-fit:contain;object-position:left;border:1px solid #405363;border-radius:3px}
+.proof-link{color:var(--gold2);font-size:12px;text-decoration:none;border-bottom:1px solid rgba(185,154,98,.5);padding-bottom:3px}
+.person-actions{grid-column:1/-1;border-top:1px solid var(--line);padding-top:14px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.save-message{font-size:11px;color:var(--muted);margin:0}
+.empty,.loading{padding:28px;background:var(--panel);border:1px solid var(--line);border-radius:6px;color:var(--muted);font-size:13px}
+#errorMessage{color:var(--red);font-size:12px}
+.footer{margin-top:55px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#71818e;font-size:10px;letter-spacing:.7px}
+#accessDenied{max-width:650px;margin:12vh auto;padding:35px;text-align:center;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+#accessDenied h1{font-size:34px}
+@media(max-width:1050px){.shell{grid-template-columns:220px 1fr}.stats{grid-template-columns:repeat(2,1fr)}.person{grid-template-columns:1fr 1fr}.person-info{grid-column:1/-1}}
+@media(max-width:700px){.shell{display:block}.sidebar{position:relative;height:auto;padding:15px 17px}.brand{padding-bottom:13px}.nav-label,.sidebar-bottom{display:none}.nav{display:flex;overflow:auto;gap:5px;padding-top:12px}.nav a{white-space:nowrap;padding:10px;font-size:11px}.main{padding:20px 15px 35px}.topbar{margin-bottom:22px}.hero{padding:27px 22px}.stats{gap:9px}.stat{padding:16px}.stat-value{font-size:32px}.person{grid-template-columns:1fr}.person-info{grid-column:auto}.proof-area,.person-actions{grid-column:1}.person-actions{align-items:flex-start;flex-direction:column}.toolbar{align-items:stretch}.toolbar-left{flex-direction:column;align-items:stretch}.search{width:100%}.section-head{align-items:flex-start;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 </style>
 </head>
-
 <body>
-<header>
-  <div class="brand">
-    <img src="logo-encimun.png" alt="ENCIMUN">
-    <span>ENCIMUN · SECRETARÍA</span>
+<div id="accessDenied" hidden>
+  <div class="eyebrow">ENCIMUN · ACCESO RESTRINGIDO</div>
+  <h1>Acceso no autorizado</h1>
+  <p style="color:var(--muted);line-height:1.7">Esta sección está reservada para las cuentas autorizadas de Secretaría y Staff.</p>
+</div>
+<div class="shell" id="app" hidden>
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="logo-encimun.png" alt="Logo ENCIMUN">
+      <div><strong>ENCIMUN</strong><small>SECRETARÍA</small></div>
+    </div>
+    <div class="nav-label">CENTRO DE DIRECCIÓN</div>
+    <nav class="nav">
+      <a class="active" href="#inicio"><span class="nav-icon">⌂</span>Resumen ejecutivo</a>
+      <a href="#participantes"><span class="nav-icon">♙</span>Participantes</a>
+      <a href="#participantes"><span class="nav-icon">▤</span>Inscripciones y pagos</a>
+    </nav>
+    <div class="sidebar-bottom"><p>“El diálogo construye el futuro.”</p></div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div><div class="eyebrow">COLEGIO ENCINO · AGUASCALIENTES</div></div>
+      <div class="top-right">
+        <div class="live"><span class="live-dot"></span>SESIÓN AUTORIZADA</div>
+        <button class="btn" id="logoutButton">CERRAR SESIÓN</button>
+      </div>
+    </div>
+
+    <section class="hero" id="inicio">
+      <div class="hero-inner">
+        <div class="hero-kicker">Secretaría · Dirección del Modelo</div>
+        <h1>Bienvenido,<br>Secretario.</h1>
+        <p>Este es el centro de dirección de ENCIMUN. Desde aquí puedes supervisar el registro de participantes, revisar comprobantes y mantener el control administrativo del Modelo.</p>
+        <div class="hero-meta">
+          <span class="meta-chip">PANEL INSTITUCIONAL</span>
+          <span class="meta-chip">ACCESO CONFIDENCIAL</span>
+          <span class="meta-chip">SECRETARÍA GENERAL Y EJECUTIVA</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-head">
+      <div><div class="eyebrow">ESTADO GENERAL</div><h2>Resumen ejecutivo</h2></div>
+      <p id="lastUpdated">Actualizando información…</p>
+    </div>
+    <section class="stats" aria-label="Indicadores generales">
+      <article class="stat"><div class="stat-label">Participantes registrados</div><div class="stat-value gold" id="totalCount">—</div><div class="stat-note">Cuentas en el sistema</div></article>
+      <article class="stat"><div class="stat-label">Inscripciones aprobadas</div><div class="stat-value" id="approvedCount">—</div><div class="stat-note">Autorización de Secretaría</div></article>
+      <article class="stat"><div class="stat-label">Pagos verificados</div><div class="stat-value" id="paidCount">—</div><div class="stat-note">Comprobantes validados</div></article>
+      <article class="stat"><div class="stat-label">Pendientes de revisión</div><div class="stat-value" id="pendingCount">—</div><div class="stat-note">Inscripción o pago pendiente</div></article>
+    </section>
+
+
+<section id="controlSeleccion" class="section">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">GESTIÓN DE ENCIMUN</p>
+      <h2>Control de selección</h2>
+      <p>Administra la apertura y el cierre de selección de delegaciones.</p>
+    </div>
+    <span id="selectionStatus" class="status-badge">
+      Consultando estado...
+    </span>
   </div>
-  <button id="logoutButton">CERRAR SESIÓN</button>
-</header>
 
-<main id="staffMain" style="display:none;">
-  <p class="kicker">ÁREA ADMINISTRATIVA</p>
-  <h1>Bienvenido, Secretario.</h1>
-  <p class="subtitle">Gestión de participantes e inscripciones de ENCIMUN.</p>
+  <div class="selection-card">
+    <h3>Apertura programada</h3>
+    <p>Establece la fecha y hora en que los participantes podrán comenzar a seleccionar.</p>
 
-  <div class="toolbar">
-    <h2>Participantes registrados</h2>
-    <button id="reloadButton">ACTUALIZAR LISTA</button>
+    <div class="selection-fields">
+      <div>
+        <label for="selectionDate">Fecha de apertura</label>
+        <input type="date" id="selectionDate">
+      </div>
+
+      <div>
+        <label for="selectionTime">Hora de apertura</label>
+        <input type="time" id="selectionTime">
+      </div>
+    </div>
+
+    <button id="saveScheduleButton">
+      Guardar programación
+    </button>
   </div>
 
-  <p id="loading">Verificando autorización...</p>
-  <section id="participants"></section>
-  <p id="errorMessage"></p>
-</main>
+  <div class="selection-card">
+    <h3>Control manual</h3>
+    <p>La Secretaría puede abrir o cerrar la selección en cualquier momento.</p>
 
-<footer>
-  ENCIMUN · Colegio Encino · El diálogo construye el futuro.
-</footer>
+    <div class="selection-actions">
+      <button id="openSelectionButton">
+        Abrir selección ahora
+      </button>
+
+      <button id="closeSelectionButton" class="danger-button">
+        Cerrar selección
+      </button>
+    </div>
+
+    <p id="selectionMessage"></p>
+  </div>
+
+  <div class="selection-card">
+    <h3>Cierre automático</h3>
+    <p>
+      La selección se cerrará automáticamente cuando todas las delegaciones
+      disponibles hayan sido reservadas.
+    </p>
+    <span class="automatic-label">ACTIVADO</span>
+  </div>
+</section>
+
+    <section id="participantes">
+      <div class="section-head">
+        <div><div class="eyebrow">CONTROL ADMINISTRATIVO</div><h2>Participantes registrados</h2></div>
+        <p>Revisión de cuentas, pagos y comprobantes</p>
+      </div>
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <input class="search" id="searchInput" type="search" placeholder="Buscar por nombre o institución…" aria-label="Buscar participantes">
+          <select class="filter" id="statusFilter" aria-label="Filtrar participantes">
+            <option value="all">Todos los participantes</option>
+            <option value="pending">Con algún pendiente</option>
+            <option value="approved">Inscripción aprobada</option>
+            <option value="paid">Pago verificado</option>
+            <option value="rejected">Con algún rechazo</option>
+          </select>
+        </div>
+        <button class="btn gold" id="reloadButton">↻ &nbsp; ACTUALIZAR LISTA</button>
+      </div>
+      <p class="loading" id="loading">Verificando autorización…</p>
+      <section id="participants"></section>
+      <p id="errorMessage"></p>
+    </section>
+
+    <footer class="footer"><span>ENCIMUN · COLEGIO ENCINO</span><span>EL DIÁLOGO CONSTRUYE EL FUTURO.</span></footer>
+  </main>
+</div>
 
 <script>
 const SUPABASE_URL = "https://tglmetohfrhwvpbukeva.supabase.co";
@@ -242,152 +240,159 @@ const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const loading = document.getElementById("loading");
 const participants = document.getElementById("participants");
 const errorMessage = document.getElementById("errorMessage");
+const app = document.getElementById("app");
+const accessDenied = document.getElementById("accessDenied");
+let allParticipants = [];
 
 async function loadStaffPanel() {
-  loading.textContent = "Verificando autorización...";
-
-  const { data: sessionData, error: sessionError } =
-    await db.auth.getSession();
-
+  loading.textContent = "Verificando autorización…";
+  const { data: sessionData, error: sessionError } = await db.auth.getSession();
   if (sessionError || !sessionData.session) {
     window.location.replace("index.html#staff");
     return;
   }
 
-  const { data: isAdmin, error: adminError } =
-    await db.rpc("is_staff_admin");
-
+  const { data: isAdmin, error: adminError } = await db.rpc("is_staff_admin");
   if (adminError || !isAdmin) {
     await db.auth.signOut();
-    window.location.replace("index.html#staff");
+    app.hidden = true;
+    accessDenied.hidden = false;
     return;
   }
-document.getElementById("staffMain").style.display = "block";
+
+  app.hidden = false;
   await loadParticipants();
 }
 
-async function loadParticipants() {
-  loading.textContent = "Cargando participantes...";
-  errorMessage.textContent = "";
+function updateStats(data) {
+  const total = data.length;
+  const approved = data.filter(p => p.account_status === "approved").length;
+  const paid = data.filter(p => p.payment_status === "approved").length;
+  const pending = data.filter(p =>
+    p.account_status === "pending" || p.payment_status === "pending"
+  ).length;
+  document.getElementById("totalCount").textContent = total;
+  document.getElementById("approvedCount").textContent = approved;
+  document.getElementById("paidCount").textContent = paid;
+  document.getElementById("pendingCount").textContent = pending;
+  document.getElementById("lastUpdated").textContent =
+    "Última actualización: " + new Date().toLocaleTimeString("es-MX", {hour:"2-digit", minute:"2-digit"});
+}
+
+function renderParticipants() {
+  const query = document.getElementById("searchInput").value.trim().toLocaleLowerCase("es-MX");
+  const filter = document.getElementById("statusFilter").value;
+  const filtered = allParticipants.filter(person => {
+    const matchesText =
+  (person.full_name || "").toLocaleLowerCase("es-MX").includes(query) ||
+  (person.school || "").toLocaleLowerCase("es-MX").includes(query) ||
+  (person.email || "").toLocaleLowerCase("es-MX").includes(query);
+    const matchesFilter =
+      filter === "all" ||
+      (filter === "pending" && (person.account_status === "pending" || person.payment_status === "pending")) ||
+      (filter === "approved" && person.account_status === "approved") ||
+      (filter === "paid" && person.payment_status === "approved") ||
+      (filter === "rejected" && (person.account_status === "rejected" || person.payment_status === "rejected"));
+    return matchesText && matchesFilter;
+  });
+
   participants.replaceChildren();
-
- const { data, error } = await db
-    .from("participant_profiles")
-    .select("id, full_name, school, account_status, payment_status, proof_path");
-
-  if (error) {
-    loading.textContent = "No se pudo cargar la lista.";
-    errorMessage.textContent =
-      "Error al consultar participantes: " + error.message;
+  if (!filtered.length) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = allParticipants.length
+      ? "No hay participantes que coincidan con esa búsqueda o filtro."
+      : "Todavía no hay participantes registrados.";
+    participants.appendChild(empty);
     return;
   }
+  filtered.forEach(person => participants.appendChild(createParticipantCard(person)));
+}
 
-  if (!data || data.length === 0) {
-    loading.textContent = "Todavía no hay participantes registrados.";
-    return;
-  }
-
-  loading.textContent = data.length + " participantes registrados.";
-
-  
-for (const person of data) {
+function createParticipantCard(person) {
   const card = document.createElement("article");
   card.className = "person";
 
-  // DATOS DEL PARTICIPANTE
   const info = document.createElement("div");
-
+  info.className = "person-info";
   const name = document.createElement("h3");
   name.textContent = person.full_name || "Sin nombre";
-
   const school = document.createElement("p");
-  school.textContent = "Institución: " + (person.school || "No registrada");
+school.textContent = "Institución: " + (person.school || "No registrada");
 
-  info.append(name, school);
+const email = document.createElement("p");
+email.style.marginTop = "7px";
 
-  // ESTADO DE INSCRIPCIÓN
+if (person.email) {
+  const emailLink = document.createElement("a");
+  emailLink.href = "mailto:" + person.email;
+  emailLink.textContent = person.email;
+  emailLink.style.color = "#d5bd8e";
+  emailLink.style.textDecoration = "none";
+  email.appendChild(emailLink);
+} else {
+  email.textContent = "Correo: No disponible";
+}
+
+const id = document.createElement("p");
+  id.className = "person-id";
+  id.textContent = "ID · " + person.id;
+  info.append(name, school, email, id);
+
   const accountField = document.createElement("div");
   accountField.className = "admin-field";
-
   const accountLabel = document.createElement("label");
   accountLabel.textContent = "ESTADO DE INSCRIPCIÓN";
-
   const accountSelect = document.createElement("select");
-
-  [
-    ["pending", "Pendiente"],
-    ["approved", "Aprobada"],
-    ["rejected", "Rechazada"]
-  ].forEach(([value, label]) => {
+  [["pending","Pendiente"],["approved","Aprobada"],["rejected","Rechazada"]].forEach(([value,label]) => {
     const option = document.createElement("option");
     option.value = value;
     option.textContent = label;
     accountSelect.appendChild(option);
   });
-
   accountSelect.value = person.account_status || "pending";
   accountField.append(accountLabel, accountSelect);
 
-  // ESTADO DE PAGO
   const paymentField = document.createElement("div");
   paymentField.className = "admin-field";
-
   const paymentLabel = document.createElement("label");
   paymentLabel.textContent = "ESTADO DE PAGO";
-
   const paymentSelect = document.createElement("select");
-
-  [
-    ["pending", "Pendiente"],
-    ["approved", "Verificado"],
-    ["rejected", "Rechazado"]
-  ].forEach(([value, label]) => {
+  [["pending","Pendiente"],["approved","Verificado"],["rejected","Rechazado"]].forEach(([value,label]) => {
     const option = document.createElement("option");
     option.value = value;
     option.textContent = label;
     paymentSelect.appendChild(option);
   });
-
   paymentSelect.value = person.payment_status || "pending";
   paymentField.append(paymentLabel, paymentSelect);
 
-  // COMPROBANTE DE PAGO
   const proofArea = document.createElement("div");
   proofArea.className = "proof-area";
-
   const proofTitle = document.createElement("h4");
   proofTitle.textContent = "COMPROBANTE DE PAGO";
-
   proofArea.appendChild(proofTitle);
 
   if (person.proof_path) {
-    const { data: proofData, error: proofError } =
-      await db.storage
-        .from("participant-proofs")
-        .createSignedUrl(person.proof_path, 300);
-
-    if (!proofError && proofData?.signedUrl) {
-      const isPdf = person.proof_path.toLowerCase().endsWith(".pdf");
-
-      if (isPdf) {
-        const link = document.createElement("a");
-        link.className = "proof-link";
-        link.href = proofData.signedUrl;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.textContent = "ABRIR COMPROBANTE PDF";
-        proofArea.appendChild(link);
-      } else {
-        const image = document.createElement("img");
-        image.className = "proof-image";
-        image.src = proofData.signedUrl;
-        image.alt = "Comprobante de pago de " + (person.full_name || "participante");
-        proofArea.appendChild(image);
-      }
-    } else {
+    const { proofData, proofError } = person._proofResult || {};
+    if (proofError || !proofData?.signedUrl) {
       const unavailable = document.createElement("p");
       unavailable.textContent = "No se pudo abrir el comprobante.";
       proofArea.appendChild(unavailable);
+    } else if (person.proof_path.toLowerCase().endsWith(".pdf")) {
+      const link = document.createElement("a");
+      link.className = "proof-link";
+      link.href = proofData.signedUrl;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "ABRIR COMPROBANTE PDF ↗";
+      proofArea.appendChild(link);
+    } else {
+      const image = document.createElement("img");
+      image.className = "proof-image";
+      image.src = proofData.signedUrl;
+      image.alt = "Comprobante de pago de " + (person.full_name || "participante");
+      proofArea.appendChild(image);
     }
   } else {
     const missing = document.createElement("p");
@@ -395,87 +400,87 @@ for (const person of data) {
     proofArea.appendChild(missing);
   }
 
-  // GUARDAR CAMBIOS
   const actions = document.createElement("div");
   actions.className = "person-actions";
-
   const message = document.createElement("p");
-
+  message.className = "save-message";
   const saveButton = document.createElement("button");
+  saveButton.className = "btn gold";
   saveButton.textContent = "GUARDAR CAMBIOS";
-
   saveButton.addEventListener("click", async () => {
     saveButton.disabled = true;
-    message.textContent = "Guardando cambios...";
-
-    const { error } = await db
-      .from("participant_profiles")
-      .update({
-        account_status: accountSelect.value,
-        payment_status: paymentSelect.value
-      })
-      .eq("id", person.id);
-
+    message.textContent = "Guardando cambios…";
+    const { error } = await db.from("participant_profiles").update({
+      account_status: accountSelect.value,
+      payment_status: paymentSelect.value
+    }).eq("id", person.id);
     saveButton.disabled = false;
-
     if (error) {
       message.textContent = "No se pudo guardar: " + error.message;
     } else {
       message.textContent = "Cambios guardados correctamente.";
       person.account_status = accountSelect.value;
       person.payment_status = paymentSelect.value;
+      updateStats(allParticipants);
     }
   });
-
   actions.append(message, saveButton);
+  card.append(info, accountField, paymentField, proofArea, actions);
+  return card;
+}
 
-  card.append(
-    info,
-    accountField,
-    paymentField,
-    proofArea,
-    actions
-  );
+async function loadParticipants() {
+  loading.hidden = false;
+  loading.textContent = "Cargando participantes…";
+  errorMessage.textContent = "";
+  participants.replaceChildren();
 
-    participants.appendChild(card);
-  } // Cierra el for
-} // Cierra loadParticipants()
-// BOTÓN ACTUALIZAR LISTA
+  const { data, error } = await db.rpc("get_staff_participants");
+
+  if (error) {
+    loading.textContent = "No se pudo cargar la lista.";
+    errorMessage.textContent = "Error al consultar participantes: " + error.message;
+    return;
+  }
+
+  allParticipants = data || [];
+  for (const person of allParticipants) {
+    if (person.proof_path) {
+      const result = await db.storage.from("participant-proofs")
+        .createSignedUrl(person.proof_path, 300);
+      person._proofResult = { proofData: result.data, proofError: result.error };
+    }
+  }
+  updateStats(allParticipants);
+  loading.hidden = true;
+  renderParticipants();
+}
+
 document.getElementById("reloadButton").addEventListener("click", async () => {
   const button = document.getElementById("reloadButton");
-
   button.disabled = true;
-  button.textContent = "ACTUALIZANDO...";
-
+  button.textContent = "ACTUALIZANDO…";
   await loadParticipants();
-
   button.disabled = false;
-  button.textContent = "ACTUALIZAR LISTA";
+  button.textContent = "↻  ACTUALIZAR LISTA";
 });
-
-// BOTÓN CERRAR SESIÓN
+document.getElementById("searchInput").addEventListener("input", renderParticipants);
+document.getElementById("statusFilter").addEventListener("change", renderParticipants);
 document.getElementById("logoutButton").addEventListener("click", async () => {
   const button = document.getElementById("logoutButton");
-
   button.disabled = true;
-  button.textContent = "CERRANDO SESIÓN...";
-
+  button.textContent = "CERRANDO SESIÓN…";
   const { error } = await db.auth.signOut();
-
   if (error) {
     button.disabled = false;
     button.textContent = "CERRAR SESIÓN";
     alert("Error al cerrar sesión: " + error.message);
     return;
   }
-
   window.location.replace("index.html#staff");
 });
 
-// INICIAR PANEL
 loadStaffPanel();
 </script>
 </body>
 </html>
-
-

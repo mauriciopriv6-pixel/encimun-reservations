@@ -128,7 +128,17 @@
 
 <main>
 
-  <section id="committeeSection" class="panel">
+
+<section id="accessSection" class="panel">
+  <h2>Acceso a selección de delegaciones</h2>
+  <p id="accessMessage">Verificando tu inscripción y el calendario de selección...</p>
+  <a href="participante.html" style="color:#B99A62;">
+    Volver a mi cuenta
+  </a>
+</section>
+
+
+  <section id="committeeSection" class="panel hidden"></section>
     <h2>Selecciona tu comité</h2>
     <p>Elige el comité en el que deseas participar.</p>
     <div id="committees" class="grid">Cargando comités...</div>
@@ -148,13 +158,9 @@
 
     <form id="reservationForm">
       <label for="fullName">Nombre completo</label>
-      <input id="fullName" required maxlength="120">
-
-      <label for="school">Colegio</label>
-      <input id="school" required maxlength="150">
-
-      <label for="email">Correo electrónico</label>
-      <input id="email" type="email" required maxlength="254">
+      <input id="fullName" required maxlength="120" readonly>
+<input id="school" required maxlength="150" readonly>
+<input id="email" type="email" required maxlength="254" readonly>
 
       <button type="submit" id="submitButton">
         Confirmar reservación
@@ -189,17 +195,108 @@
   let selectedCountry = null;
 
   function showOnly(sectionId) {
-    [
-      "committeeSection",
-      "countrySection",
-      "formSection",
-      "successSection"
-    ].forEach(id => {
-      document.getElementById(id).classList.add("hidden");
-    });
+  [
+    "accessSection",
+    "committeeSection",
+    "countrySection",
+    "formSection",
+    "successSection"
+  ].forEach(id => {
+    document.getElementById(id).classList.add("hidden");
+  });
 
-    document.getElementById(sectionId).classList.remove("hidden");
+  document.getElementById(sectionId).classList.remove("hidden");
+}
+    
+
+async function initializeSelection() {
+  const accessMessage = document.getElementById("accessMessage");
+
+  try {
+    // 1. Comprobar que haya una sesión iniciada
+    const { data: sessionData, error: sessionError } =
+      await db.auth.getSession();
+
+    const user = sessionData?.session?.user;
+
+    if (sessionError || !user) {
+      accessMessage.textContent =
+        "Debes iniciar sesión en tu cuenta de participante para continuar.";
+      return;
+    }
+
+    // 2. Consultar el perfil del participante
+    const { data: profile, error: profileError } = await db
+      .from("participant_profiles")
+      .select("full_name, school, account_status, payment_status")
+      .eq("id", user.id)
+      .single();
+
+    if (profileError || !profile) {
+      accessMessage.textContent =
+        "No pudimos consultar tu inscripción. Contacta a Secretaría.";
+      return;
+    }
+
+    if (
+      profile.account_status !== "approved" ||
+      profile.payment_status !== "approved"
+    ) {
+      accessMessage.textContent =
+        "Tu inscripción y tu pago deben estar aprobados para entrar a la selección.";
+      return;
+    }
+
+    // 3. Consultar si la selección está abierta
+    const { data: selectionData, error: selectionError } =
+      await db.rpc("get_selection_status");
+
+    if (selectionError || !selectionData || !selectionData.length) {
+      accessMessage.textContent =
+        "No pudimos consultar el calendario de selección. Intenta más tarde.";
+      return;
+    }
+
+    const selection = selectionData[0];
+
+    if (!selection.is_open) {
+      if (selection.opens_at) {
+        const openingDate = new Date(selection.opens_at);
+
+        accessMessage.textContent =
+          "Tu inscripción está aprobada, pero la selección todavía no está abierta. Fecha de apertura: " +
+          openingDate.toLocaleString("es-MX", {
+            dateStyle: "long",
+            timeStyle: "short"
+          }) + ".";
+      } else {
+        accessMessage.textContent =
+          "Tu inscripción está aprobada. Secretaría General anunciará próximamente la apertura de selección.";
+      }
+      return;
+    }
+
+    // 4. Cargar los datos de la cuenta en el formulario
+    document.getElementById("fullName").value =
+      profile.full_name || "";
+
+    document.getElementById("school").value =
+      profile.school || "";
+
+    document.getElementById("email").value =
+      user.email || "";
+
+    // 5. Mostrar los comités
+    showOnly("committeeSection");
+    startCountryRealtime();
+    await loadCommittees();
+
+  } catch (error) {
+    console.error("Error al verificar acceso:", error);
+    accessMessage.textContent =
+      "Ocurrió un error al verificar tu acceso. Intenta más tarde.";
   }
+}
 
   async function loadCommittees() {
     const container = document.getElementById("committees");
@@ -439,23 +536,8 @@ window.startCountryRealtime = startCountryRealtime;
       }
     });
 
-  const savedConfirmation = sessionStorage.getItem("encimunConfirmation");
-
-if (savedConfirmation) {
-  const saved = JSON.parse(savedConfirmation);
-
-  document.getElementById("confirmation").textContent =
-    "Delegado: " + saved.fullName +
-    " | Colegio: " + saved.school +
-    " | Correo: " + saved.email +
-    " | Comité: " + saved.committee +
-    " | País: " + saved.country;
-
-  showOnly("successSection");
-} else {
-  startCountryRealtime();
-  loadCommittees();
-}
+ initializeSelection();
+ 
 </script>
 
 </body>
