@@ -138,11 +138,11 @@
 </section>
 
 
-  <section id="committeeSection" class="panel hidden"></section>
-    <h2>Selecciona tu comité</h2>
-    <p>Elige el comité en el que deseas participar.</p>
-    <div id="committees" class="grid">Cargando comités...</div>
-  </section>
+  <section id="committeeSection" class="panel hidden">
+  <h2>Selecciona tu comité</h2>
+  <p>Elige el comité en el que deseas participar.</p>
+  <div id="committees" class="grid">Cargando comités...</div>
+</section>
 
   <section id="countrySection" class="panel hidden">
     <button class="secondary" onclick="showCommittees()">← Volver a comités</button>
@@ -170,10 +170,27 @@
     <p id="message"></p>
   </section>
 
-  <section id="successSection" class="panel hidden">
-    <h2>Reservación confirmada</h2>
-    <p id="confirmation"></p>
-  </section>
+<section id="successSection" class="panel hidden">
+  <h2>Selección realizada</h2>
+
+  <p>Tu reserva ha quedado registrada correctamente.</p>
+
+  <div class="country">
+    <strong>Comité</strong>
+    <span id="confirmedCommittee"></span>
+  </div>
+
+  <div class="country">
+    <strong>País seleccionado</strong>
+    <span id="confirmedCountry"></span>
+  </div>
+
+  <p>Tu delegación ya forma parte de ENCIMUN.</p>
+
+  <button type="button" onclick="returnToPanel()">
+    Volver al panel
+  </button>
+</section>
 
 </main>
 
@@ -442,6 +459,10 @@ window.startCountryRealtime = startCountryRealtime;
     showOnly("formSection");
   }
 
+function returnToPanel() {
+  window.location.href = "participante.html";
+}
+
   function showCommittees() {
     selectedCommittee = null;
     selectedCountry = null;
@@ -516,13 +537,13 @@ window.startCountryRealtime = startCountryRealtime;
          country: selectedCountry.name
          }));
         
-         document.getElementById("confirmation").textContent =
-          "Delegado: " + fullName +
-          " | Colegio: " + school +
-          " | Correo: " + email +
-          " | Comité: " + selectedCommittee.name +
-          " | País: " + selectedCountry.name;
+        document.getElementById("confirmedCommittee").textContent =
+  selectedCommittee.name;
 
+document.getElementById("confirmedCountry").textContent =
+  selectedCountry.name;
+
+showOnly("successSection");
         showOnly("successSection");
 
       } catch (error) {

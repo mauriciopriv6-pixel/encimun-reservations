@@ -337,6 +337,38 @@ async function loadParticipant() {
 
   const account = profile.account_status || "pending";
   const payment = profile.payment_status || "pending";
+  let assignedCountryName = null;
+let assignedCommitteeName = null;
+
+const { data: reservation, error: reservationError } = await db
+  .from("reservations")
+  .select("country_id, committee_id")
+  .eq("email", user.email)
+  .maybeSingle();
+
+if (reservationError) {
+  console.error("Error al consultar la delegación:", reservationError);
+} else if (reservation) {
+  const [
+    { data: country, error: countryError },
+    { data: committee, error: committeeError }
+  ] = await Promise.all([
+    db.from("countries")
+      .select("name")
+      .eq("id", reservation.country_id)
+      .single(),
+
+    db.from("committees")
+      .select("name")
+      .eq("id", reservation.committee_id)
+      .single()
+  ]);
+
+  if (!countryError && !committeeError) {
+    assignedCountryName = country.name;
+    assignedCommitteeName = committee.name;
+  }
+}
   document.getElementById("accountStatus").textContent = accountLabels[account] || account;
   document.getElementById("paymentStatus").textContent = paymentLabels[payment] || payment;
   document.getElementById("accountDetail").textContent =
@@ -355,6 +387,7 @@ async function loadParticipant() {
   const selectionState = document.getElementById("selectionState");
   const selectionLink = document.getElementById("selectionLink");
   const selectionDot = document.getElementById("selectionDot");
+  selectionLink.hidden = true;
 
   if (account !== "approved" || payment !== "approved") {
     selectionState.textContent = "ACCESO PENDIENTE";
@@ -390,6 +423,36 @@ async function loadParticipant() {
       }
     }
   }
+
+if (assignedCountryName && assignedCommitteeName) {
+  selectionState.textContent = "DELEGACIÓN REGISTRADA";
+
+  selectionMessage.textContent =
+    "Tu reserva quedó registrada: " +
+    assignedCommitteeName + " · " + assignedCountryName + ".";
+
+  selectionLink.hidden = true;
+
+  setStatusDot("selectionDot", "approved");
+
+  setStep(
+    "selectionStep",
+    "done",
+    "selectionStepDetail",
+    "Has completado la selección de tu delegación."
+  );
+
+  setStep(
+    "assignmentStep",
+    "done",
+    null,
+    null
+  );
+
+  document.querySelector("#assignmentStep .step-detail").textContent =
+    "Comité: " + assignedCommitteeName +
+    " · País: " + assignedCountryName + ".";
+}
 
   loading.hidden = true;
   dashboard.hidden = false;
