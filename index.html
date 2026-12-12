@@ -244,6 +244,25 @@ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function go(){
   const k=location.hash.slice(1);
   const id=P[k]?k:'inicio';
+  if (id === 'ag') {
+  window.location.href = 'comite-ag.html';
+  return;
+}
+
+if (id === 'cs') {
+  window.location.href = 'comite-cs.html';
+  return;
+}
+
+if (id === 'dh') {
+  window.location.href = 'comite-dh.html';
+  return;
+}
+
+if (id === 'unesco') {
+  window.location.href = 'comite-unesco.html';
+  return;
+}
 
   $('main').innerHTML=P[id]();
   scrollTo(0,0);

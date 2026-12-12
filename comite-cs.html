@@ -5,39 +5,522 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Consejo de Seguridad | ENCIMUN</title>
+
   <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: Arial, sans-serif; background: #f5f3ee; color: #172337; }
-    header { background: #14243b; color: white; padding: 30px 7%; border-bottom: 3px solid #b99a62; }
-    header h1 { letter-spacing: 3px; margin: 0; }
-    header p { color: #d7c49f; font-size: 12px; }
-    main { max-width: 1050px; margin: 45px auto; padding: 0 22px; }
-    .panel { background: white; padding: 30px; margin-bottom: 22px; border: 1px solid #dfe4ea; }
-    h2 { color: #14243b; font-family: Georgia, serif; }
-    p { line-height: 1.7; color: #657286; }
-    a { color: #203b5c; font-weight: bold; }
-    .back { display: inline-block; margin-bottom: 25px; }
-    footer { background: #14243b; color: #c5cedb; text-align: center; padding: 25px; font-size: 12px; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #101c28;
+      --panel: #172635;
+      --panel2: #1d3040;
+      --panel3: #24394a;
+      --gold: #b99a62;
+      --gold2: #d5bd8e;
+      --text: #f3f0e8;
+      --muted: #a5b1bd;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    header {
+      padding: 24px 7%;
+      background: #14222f;
+      border-bottom: 1px solid var(--gold);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      animation: appear 0.7s ease both;
+    }
+
+    .brand {
+      font-family: Georgia, serif;
+      font-size: 25px;
+      letter-spacing: 4px;
+      color: var(--gold2);
+    }
+
+    .header-subtitle {
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .header-label {
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: var(--gold2);
+    }
+
+    main {
+      max-width: 1250px;
+      margin: 42px auto;
+      padding: 0 25px;
+    }
+
+    .back {
+      display: inline-block;
+      margin-bottom: 28px;
+      color: var(--gold2);
+      text-decoration: none;
+      font-size: 13px;
+      transition: 0.3s;
+    }
+
+    .back:hover {
+      color: white;
+      transform: translateX(-5px);
+    }
+
+    .intro {
+      margin-bottom: 35px;
+      padding: 35px;
+      background: linear-gradient(115deg, #1d3040, #14222f);
+      border-left: 3px solid var(--gold);
+      animation: slideUp 0.7s ease both;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: 10px;
+      letter-spacing: 3px;
+      margin-bottom: 13px;
+    }
+
+    h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(30px, 5vw, 45px);
+      font-weight: normal;
+      margin-bottom: 12px;
+    }
+
+    .intro p {
+      color: var(--muted);
+      line-height: 1.7;
+      max-width: 700px;
+      font-size: 14px;
+    }
+
+    .content {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: 25px;
+      align-items: start;
+    }
+
+    .left-column {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    .section-title {
+      font-family: Georgia, serif;
+      font-size: 23px;
+      font-weight: normal;
+      margin-bottom: 17px;
+      color: var(--text);
+    }
+
+    .section-kicker {
+      color: var(--gold);
+      font-size: 10px;
+      letter-spacing: 2px;
+      margin-bottom: 8px;
+    }
+
+    .topics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 17px;
+    }
+
+    .topic {
+      position: relative;
+      overflow: hidden;
+      min-height: 205px;
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(135deg, #263e51, #192b3a);
+      border: 1px solid #3b5061;
+      text-decoration: none;
+      color: white;
+      transition: transform 0.35s ease, border-color 0.35s ease,
+                  background 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .topic::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent, #b99a621c, transparent);
+      transform: translateX(-100%);
+      transition: transform 0.7s ease;
+    }
+
+    .topic:hover {
+      transform: translateY(-7px);
+      border-color: var(--gold);
+      background: linear-gradient(135deg, #304b60, #203647);
+      box-shadow: 0 15px 35px #00000035;
+    }
+
+    .topic:hover::before {
+      transform: translateX(100%);
+    }
+
+    .topic-number {
+      color: var(--gold2);
+      font-size: 11px;
+      letter-spacing: 3px;
+    }
+
+    .topic h3 {
+      font-family: Georgia, serif;
+      font-size: 27px;
+      font-weight: normal;
+      margin-bottom: 8px;
+    }
+
+    .topic p {
+      color: #b8c4ce;
+      font-size: 12px;
+    }
+
+    .topic-arrow {
+      color: var(--gold2);
+      font-size: 20px;
+      align-self: flex-end;
+      transition: transform 0.3s;
+    }
+
+    .topic:hover .topic-arrow {
+      transform: translateX(6px);
+    }
+
+    .documents {
+      background: var(--panel);
+      border: 1px solid #2d4050;
+      padding: 27px;
+    }
+
+    .document-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      padding: 17px 0;
+      border-top: 1px solid #304252;
+    }
+
+    .document-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .document-icon {
+      width: 39px;
+      height: 43px;
+      border: 1px solid var(--gold);
+      display: grid;
+      place-items: center;
+      color: var(--gold2);
+      font-size: 17px;
+    }
+
+    .document-item h3 {
+      font-size: 13px;
+      font-weight: normal;
+      margin-bottom: 5px;
+    }
+
+    .document-item p {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .document-status {
+      color: var(--gold2);
+      font-size: 10px;
+      white-space: nowrap;
+    }
+
+    .directiva {
+      background: var(--panel);
+      border: 1px solid #2d4050;
+      padding: 25px;
+      animation: slideUp 0.8s ease both;
+      animation-delay: 0.2s;
+    }
+
+    .person {
+      padding: 16px 0;
+      border-top: 1px solid #304252;
+    }
+
+    .person-photo {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: linear-gradient(145deg, #30475a, #1b2b39);
+      border: 1px solid #405466;
+      display: grid;
+      place-items: center;
+      margin-bottom: 13px;
+      color: #9cabb8;
+      font-size: 12px;
+      letter-spacing: 2px;
+    }
+
+    .person h3 {
+      font-family: Georgia, serif;
+      font-size: 17px;
+      font-weight: normal;
+      margin-bottom: 5px;
+    }
+
+    .person p {
+      color: var(--gold2);
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    footer {
+      margin-top: 65px;
+      background: #14222f;
+      border-top: 1px solid #354656;
+      text-align: center;
+      padding: 27px;
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: 2px;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes appear {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @media (max-width: 800px) {
+      .content {
+        grid-template-columns: 1fr;
+      }
+
+      .directiva {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+
+      .directiva-heading {
+        grid-column: 1 / -1;
+      }
+
+      .person {
+        min-width: 0;
+      }
+
+      .person h3 {
+        font-size: 14px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      header {
+        padding: 20px;
+      }
+
+      .header-label {
+        display: none;
+      }
+
+      main {
+        padding: 0 16px;
+        margin: 25px auto;
+      }
+
+      .intro {
+        padding: 25px;
+      }
+
+      .topics {
+        grid-template-columns: 1fr;
+      }
+
+      .topic {
+        min-height: 165px;
+      }
+
+      .directiva {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
   </style>
 </head>
+
 <body>
+
 <header>
-  <h1>ENCIMUN</h1>
-  <p>MODELO DE NACIONES UNIDAS · COLEGIO ENCINO</p>
+  <div>
+    <div class="brand">ENCIMUN</div>
+    <div class="header-subtitle">MODELO DE NACIONES UNIDAS · COLEGIO ENCINO</div>
+  </div>
+  <div class="header-label">INFORMACIÓN INSTITUCIONAL</div>
 </header>
+
 <main>
+
   <a class="back" href="index.html">← Volver al portal principal</a>
-  <section class="panel">
-    <h2>Consejo de Seguridad</h2>
-    <p>CS · Consejo de Seguridad de las Naciones Unidas.</p>
-    <p>En este apartado se publicará la información oficial, los temas de debate y los materiales académicos correspondientes a este comité.</p>
+
+  <section class="intro">
+    <div class="eyebrow">ÓRGANO DE LAS NACIONES UNIDAS</div>
+    <h1>Consejo de Seguridad</h1>
+    <p>
+      Órgano responsable del mantenimiento de la paz y la seguridad
+      internacionales, dedicado al análisis de conflictos, la cooperación
+      diplomática y la búsqueda de soluciones ante las amenazas globales.
+    </p>
   </section>
-  <section class="panel">
-    <h2>Documentos del comité</h2>
-    <p>Aquí estarán disponibles los documentos oficiales del Consejo de Seguridad para consulta y descarga.</p>
-    <div id="documents">Próximamente se publicarán los documentos.</div>
-  </section>
+
+  <div class="content">
+
+    <div class="left-column">
+
+      <section>
+        <div class="section-kicker">AGENDA ACADÉMICA</div>
+        <h2 class="section-title">Tópicos de debate</h2>
+
+        <div class="topics">
+
+          <a class="topic" href="topico-cs-a.html">
+            <span class="topic-number">TÓPICO 01</span>
+            <div>
+              <h3>Tópico A</h3>
+              <p>Consultar información y documento del tópico.</p>
+            </div>
+            <span class="topic-arrow">→</span>
+          </a>
+
+          <a class="topic" href="topico-cs-b.html">
+            <span class="topic-number">TÓPICO 02</span>
+            <div>
+              <h3>Tópico B</h3>
+              <p>Consultar información y documento del tópico.</p>
+            </div>
+            <span class="topic-arrow">→</span>
+          </a>
+
+        </div>
+      </section>
+
+      <section class="documents">
+        <div class="section-kicker">MATERIAL DE CONSULTA</div>
+        <h2 class="section-title">Documentos oficiales</h2>
+
+        <div id="documents">
+
+          <div class="document-item">
+            <div class="document-info">
+              <div class="document-icon">PDF</div>
+              <div>
+                <h3>Reglamento del comité</h3>
+                <p>Documento oficial del Consejo de Seguridad</p>
+              </div>
+            </div>
+            <span class="document-status">PRÓXIMAMENTE</span>
+          </div>
+
+          <div class="document-item">
+            <div class="document-info">
+              <div class="document-icon">PDF</div>
+              <div>
+                <h3>Guía académica</h3>
+                <p>Material de preparación para participantes</p>
+              </div>
+            </div>
+            <span class="document-status">PRÓXIMAMENTE</span>
+          </div>
+
+          <div class="document-item">
+            <div class="document-info">
+              <div class="document-icon">PDF</div>
+              <div>
+                <h3>Material complementario</h3>
+                <p>Recursos oficiales del comité</p>
+              </div>
+            </div>
+            <span class="document-status">PRÓXIMAMENTE</span>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+
+    <aside class="directiva">
+
+      <div class="directiva-heading">
+        <div class="section-kicker">AUTORIDADES DEL COMITÉ</div>
+        <h2 class="section-title">Mesa directiva</h2>
+      </div>
+
+      <div class="person">
+        <div class="person-photo">FOTOGRAFÍA</div>
+        <h3>Por designar</h3>
+        <p>Presidente</p>
+      </div>
+
+      <div class="person">
+        <div class="person-photo">FOTOGRAFÍA</div>
+        <h3>Por designar</h3>
+        <p>Vicepresidente</p>
+      </div>
+
+      <div class="person">
+        <div class="person-photo">FOTOGRAFÍA</div>
+        <h3>Por designar</h3>
+        <p>Secretario</p>
+      </div>
+
+    </aside>
+
+  </div>
+
 </main>
-<footer>ENCIMUN · COLEGIO ENCINO · CONSEJO DE SEGURIDAD</footer>
+
+<footer>
+  ENCIMUN · COLEGIO ENCINO · CONSEJO DE SEGURIDAD
+</footer>
+
 </body>
 </html>
