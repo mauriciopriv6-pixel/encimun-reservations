@@ -345,6 +345,8 @@ const { data: reservation, error: reservationError } = await db
   .select("country_id, committee_id")
   .eq("email", user.email)
   .maybeSingle();
+  console.log("Reserva encontrada:", reservation);
+console.log("Error de reserva:", reservationError);
 
 if (reservationError) {
   console.error("Error al consultar la delegación:", reservationError);
